@@ -35,8 +35,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .warn .ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--orange);color:var(--white);font-weight:700;font-size:14px}
 .warn b{color:var(--white)}
 .demo{font-size:13px;color:var(--gray);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.demo button{background:transparent;border:1px solid var(--gray);color:var(--white);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
-.demo button:hover{background:rgba(255,255,255,.1)}
+.demo button,.demo a{text-decoration:none;display:inline-flex;align-items:center;background:transparent;border:1px solid var(--gray);color:var(--white);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.demo button:hover,.demo a:hover{background:rgba(255,255,255,.1)}
 </style>
 <style>
 /* Co-branding en alianza (Manual de marca V12, pp. 22-23): misma altura óptica, separador vertical y 2x de espacio; la marca que convoca va a la izquierda. Logos sin recolorear, sobre blanco. */
@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <h1>Formulario dinámico <em>de ideas</em></h1>
   <p>Prototipo de INNSTINTO DIGITAL para la Fase 2 · Innovación en Servicio al Cliente · Grupo Aval. Cuéntanos tu idea y marca los objetivos que ataca: el formulario abre solo las preguntas que aplican.</p>
   <div class="warn"><span class="ic" aria-hidden="true">!</span><span><b>Las cifras se verificarán.</b> Una estimación que no coincida con los datos de Grupo Aval baja el puntaje. Si no sabes una respuesta, elige «No sé»: no descarta tu idea.</span></div>
-  <div class="demo"><span id="demoNote">Prototipo precargado con un ejemplo ilustrativo.</span><button type="button" id="blank">Empezar en blanco</button><button type="button" id="sample">Cargar ejemplo</button></div>
+  <div class="demo"><span id="demoNote">Prototipo precargado con un ejemplo ilustrativo.</span><button type="button" id="blank">Empezar en blanco</button><a href="/?ejemplo=1" target="_blank" rel="noopener" id="sample" aria-label="Cargar ejemplo (se abre en una pestaña nueva)">Cargar ejemplo ↗</a></div>
 </div></header>
 
 <style>
@@ -183,6 +183,8 @@ textarea{min-height:96px;resize:vertical}
 
 <script>
 {
+// Pestaña de ejemplo (/?ejemplo=1): muestra el ejemplo sin tocar el borrador guardado ni permitir el envío.
+const EX=new URLSearchParams(location.search).has("ejemplo");
 const ENT=["Banco de Bogotá","Banco de Occidente","Banco Popular","Banco AV Villas","Porvenir","Corficolombiana","Grupo Aval (holding)","Otra"];
 const AREAS=["Oficinas","Contact center","Canales digitales","Operaciones","Producto y mercadeo","Tecnología","Otra"];
 const SN=["Sí","No","No sé"];
@@ -285,7 +287,7 @@ function refresh(){const v=val();
  save(v);return v}
 
 const KEY="fase2-form-dinamico";
-function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function save(v){if(EX)return;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
 function apply(v){f.reset();lastObj="";
  (v.objetivos||[]).forEach(k=>{const c=document.getElementById("obj_"+k);if(c)c.checked=true});
  refresh();
@@ -323,7 +325,7 @@ f.addEventListener("submit",e=>{e.preventDefault();const v=refresh();const er=er
  last={perfil:profile(v),objetivos:v.objetivos,respuestas:det};
  document.getElementById("kv").innerHTML=[["Objetivos",v.objetivos.length],["Principal",OBJ.find(o=>o.k===last.perfil.objetivo_principal)?.n||"—"],["Preguntas respondidas",Object.values(det).filter(x=>Array.isArray(x)?x.length:x).length],["Tiempo para resultados",v.tiempo]].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
  document.getElementById("json").textContent=JSON.stringify(last,null,2);document.getElementById("cpMsg").textContent="";
- document.getElementById("sendMsg").textContent="";const sb=document.getElementById("send");sb.disabled=false;sb.textContent="Enviar idea";
+ document.getElementById("sendMsg").textContent=EX?"Este es un ejemplo ilustrativo y no se envía. Para enviar tu idea, usa la pestaña de tu formulario.":"";const sb=document.getElementById("send");sb.disabled=EX;sb.textContent="Enviar idea";
  document.getElementById("dlg").hidden=false;sb.focus()});
 document.getElementById("send").addEventListener("click",async()=>{if(!last)return;const b=document.getElementById("send"),m=document.getElementById("sendMsg");
  b.disabled=true;b.textContent="Enviando…";m.textContent="";
@@ -343,10 +345,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
 document.getElementById("errs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);(document.querySelector(`[data-q="${id}"]`)||document.getElementById(id)).scrollIntoView({block:"center"})});
 const note=document.getElementById("demoNote");
 document.getElementById("blank").addEventListener("click",()=>{apply({objetivos:[]});note.textContent="Formulario en blanco."});
-document.getElementById("sample").addEventListener("click",()=>{apply(SAMPLE);note.textContent="Prototipo precargado con un ejemplo ilustrativo."});
 document.getElementById("clr").addEventListener("click",()=>{apply({objetivos:[]});note.textContent="Formulario en blanco."});
 
-const start=d=>{let v=d&&d.objetivos?d:null;if(!v){try{v=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+const start=d=>{if(EX){apply(SAMPLE);note.textContent="Ejemplo ilustrativo: lo que cambies en esta pestaña no se guarda ni se envía.";document.getElementById("sample").hidden=true;document.title="Ejemplo · "+document.title;return}
+ let v=d&&d.objetivos?d:null;if(!v){try{v=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
  if(v&&v.objetivos){apply(v);note.textContent=v.titulo===SAMPLE.titulo?"Prototipo precargado con un ejemplo ilustrativo.":"Se recuperó tu borrador guardado en este navegador."}else{apply({objetivos:[]});note.textContent="Formulario en blanco."}};
 start(null);
 }
