@@ -112,6 +112,11 @@ textarea{min-height:96px;resize:vertical}
 .opts input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
 .miss{box-shadow:0 0 0 2px var(--orange);border-radius:6px}
 [hidden]{display:none!important}
+/* Pestaña de ejemplo: solo lectura, sin aspecto de campo deshabilitado */
+.ro select:disabled,.ro textarea[readonly],.ro input[readonly]{opacity:1;color:var(--ink);background:var(--bg);cursor:default}
+.ro .opts label,.ro .opts input,.ro .obj,.ro .obj input{cursor:default}
+.ro .opts label:hover input:not(:checked)+span{border-color:var(--line)}
+.ro .obj:not(:has(input:checked)):hover{border-color:var(--line)}
 </style>
 <form id="f" novalidate>
 
@@ -183,7 +188,7 @@ textarea{min-height:96px;resize:vertical}
 
 <script>
 {
-// Pestaña de ejemplo (/?ejemplo=1): muestra el ejemplo sin tocar el borrador guardado ni permitir el envío.
+// Pestaña de ejemplo (/?ejemplo=1): muestra el ejemplo en solo lectura, sin tocar el borrador guardado y sin opción de envío.
 const EX=new URLSearchParams(location.search).has("ejemplo");
 const ENT=["Banco de Bogotá","Banco de Occidente","Banco Popular","Banco AV Villas","Porvenir","Corficolombiana","Grupo Aval (holding)","Otra"];
 const AREAS=["Oficinas","Contact center","Canales digitales","Operaciones","Producto y mercadeo","Tecnología","Otra"];
@@ -315,7 +320,7 @@ function errors(v){const out=[];if(!v.objetivos.length)out.push(["objs","Marca a
 
 let last=null;
 f.addEventListener("input",refresh);f.addEventListener("change",refresh);
-f.addEventListener("submit",e=>{e.preventDefault();const v=refresh();const er=errors(v);const box=document.getElementById("errs");
+f.addEventListener("submit",e=>{e.preventDefault();if(EX)return;const v=refresh();const er=errors(v);const box=document.getElementById("errs");
  document.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));
  if(er.length){box.hidden=false;box.innerHTML=`<b>Faltan ${er.length} respuestas obligatorias</b><ul>${er.slice(0,8).map(([id,l])=>`<li><a href="#${id}">${esc(l)}</a></li>`).join("")}</ul>${er.length>8?"<small>y otras más.</small>":""}`;
   er.forEach(([id])=>{const el=document.querySelector(`[data-q="${id}"]`)||document.getElementById(id);el&&el.classList.add("miss")});
@@ -325,7 +330,7 @@ f.addEventListener("submit",e=>{e.preventDefault();const v=refresh();const er=er
  last={perfil:profile(v),objetivos:v.objetivos,respuestas:det};
  document.getElementById("kv").innerHTML=[["Objetivos",v.objetivos.length],["Principal",OBJ.find(o=>o.k===last.perfil.objetivo_principal)?.n||"—"],["Preguntas respondidas",Object.values(det).filter(x=>Array.isArray(x)?x.length:x).length],["Tiempo para resultados",v.tiempo]].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
  document.getElementById("json").textContent=JSON.stringify(last,null,2);document.getElementById("cpMsg").textContent="";
- document.getElementById("sendMsg").textContent=EX?"Este es un ejemplo ilustrativo y no se envía. Para enviar tu idea, usa la pestaña de tu formulario.":"";const sb=document.getElementById("send");sb.disabled=EX;sb.textContent="Enviar idea";
+ document.getElementById("sendMsg").textContent="";const sb=document.getElementById("send");sb.disabled=false;sb.textContent="Enviar idea";
  document.getElementById("dlg").hidden=false;sb.focus()});
 document.getElementById("send").addEventListener("click",async()=>{if(!last)return;const b=document.getElementById("send"),m=document.getElementById("sendMsg");
  b.disabled=true;b.textContent="Enviando…";m.textContent="";
@@ -347,7 +352,12 @@ const note=document.getElementById("demoNote");
 document.getElementById("blank").addEventListener("click",()=>{apply({objetivos:[]});note.textContent="Formulario en blanco."});
 document.getElementById("clr").addEventListener("click",()=>{apply({objetivos:[]});note.textContent="Formulario en blanco."});
 
-const start=d=>{if(EX){apply(SAMPLE);note.textContent="Ejemplo ilustrativo: lo que cambies en esta pestaña no se guarda ni se envía.";document.getElementById("sample").hidden=true;document.title="Ejemplo · "+document.title;return}
+const start=d=>{if(EX){apply(SAMPLE);f.classList.add("ro");
+ f.querySelectorAll("input,select,textarea").forEach(el=>{if(el.matches("textarea,input[type=text]"))el.readOnly=true;else if(el.tagName==="SELECT")el.disabled=true;else el.setAttribute("aria-disabled","true")});
+ f.addEventListener("click",e=>{if(e.target.matches("input[type=checkbox],input[type=radio]"))e.preventDefault()},true);
+ f.addEventListener("keydown",e=>{if(e.target.type==="radio"&&e.key.startsWith("Arrow"))e.preventDefault()},true);
+ ["sec-send","sample","blank"].forEach(id=>document.getElementById(id).hidden=true);
+ note.textContent="Ejemplo ilustrativo de solo lectura. Para escribir tu idea, vuelve a la pestaña de tu formulario.";document.title="Ejemplo · "+document.title;return}
  let v=d&&d.objetivos?d:null;if(!v){try{v=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
  if(v&&v.objetivos){apply(v);note.textContent=v.titulo===SAMPLE.titulo?"Prototipo precargado con un ejemplo ilustrativo.":"Se recuperó tu borrador guardado en este navegador."}else{apply({objetivos:[]});note.textContent="Formulario en blanco."}};
 start(null);
