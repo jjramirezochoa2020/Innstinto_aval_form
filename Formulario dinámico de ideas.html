@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulario dinámico de ideas</title>
+<meta name="claude:search" content="Prototipo de formulario dinámico para registrar ideas de innovación en servicio al cliente. La persona marca uno o varios objetivos (quejas, churn, experiencia, gastos operativos) y el formulario abre solo las preguntas de esos objetivos, con conteo de preguntas, tiempo estimado y progreso. Al final genera la respuesta estructurada para copiar como JSON o fila de Excel. Similar a un Google Forms o Microsoft Forms con lógica condicional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1b20);--ink:light-dark(#13242a,#e6eff1);--mute:light-dark(#5b6f76,#9fb3b9);--brand:light-dark(#0b3c49,#0a2f39);--teal:light-dark(#1f7a8c,#5cb8c9);--coral:#e4572e;--soft:light-dark(#eef5f6,#16313a);--line:light-dark(#cfdfe3,#2b4a53);--card:light-dark(#ffffff,#122830)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.top .in{max-width:1240px;margin:auto;display:grid;gap:14px}
+.top h1{font-size:clamp(30px,4.4vw,46px)}
+.top p{margin:0;max-width:68ch;color:#cfe6eb}
+.warn{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;max-width:760px;color:#fff;font-size:15px}
+.warn b{color:#ffb39c}
+.demo{font-size:13px;color:#cfe6eb;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.demo button{background:transparent;border:1px solid #9fd3c7;color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+</style>
+<header class="top"><div class="in">
+  <h1>Formulario dinámico de ideas</h1>
+  <p>Prototipo de Innstinto para la Fase 2 · Innovación en Servicio al Cliente · Grupo Aval. Cuéntanos tu idea y marca los objetivos que ataca: el formulario abre solo las preguntas que aplican.</p>
+  <div class="warn"><span aria-hidden="true">!</span><span><b>Las cifras se verificarán.</b> Una estimación que no coincida con los datos de Grupo Aval baja el puntaje. Si no sabes una respuesta, elige «No sé»: no descarta tu idea.</span></div>
+  <div class="demo"><span id="demoNote">Prototipo precargado con un ejemplo ilustrativo.</span><button type="button" id="blank">Empezar en blanco</button><button type="button" id="sample">Cargar ejemplo</button></div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 64px;display:grid;gap:28px}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 300px;align-items:start}}
+aside{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:8px}
+@media(min-width:980px){aside{top:16px;order:2;padding:0}}
+.panel{background:var(--soft);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;color:var(--coral)}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;padding:3px 10px;border-radius:999px;color:#fff}
+.panel small{color:var(--mute);font-size:13px}
+@media(max-width:979px){.panel{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 14px}.panel .hide-s{display:none}}
+</style>
+<main class="wrap">
+<aside aria-label="Resumen del formulario"><div class="panel">
+  <div class="stats">
+    <div class="stat"><b id="sQ">0</b><span>preguntas</span></div>
+    <div class="stat"><b id="sT">0</b><span>minutos aprox.</span></div>
+    <div class="stat"><b id="sP">0%</b><span>obligatorias</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="pBar"></i></div>
+  <div class="chips" id="sChips"></div>
+  <small class="hide-s">Cada objetivo que marques suma 6 preguntas y unos 4 minutos. Todas las respuestas se convierten en el mismo perfil de idea, sin importar cuántos objetivos tenga.</small>
+</div></aside>
+
+<style>
+form{display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:18px}
+.sec{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);background:var(--card);display:grid;gap:18px}
+.sec>header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sec h2{font-size:clamp(22px,2.6vw,28px)}
+.tag{font-size:13px;color:var(--mute)}
+.badge{font-size:12px;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:2px 10px}
+.q{display:grid;gap:8px}
+.q>label,.q>.lab{font-weight:600}
+.q .n,[data-objq] .n{color:var(--teal);font-variant-numeric:tabular-nums}
+.q .req{color:var(--coral)}
+.help{font-size:14px;color:var(--mute);margin-top:-4px}
+input[type=text],select,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--bg);min-height:46px}
+textarea{min-height:96px;resize:vertical}
+.cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:-4px}.cnt.over{color:var(--coral)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
+.opts input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.miss{box-shadow:0 0 0 2px var(--coral);border-radius:10px}
+[hidden]{display:none!important}
+</style>
+<form id="f" novalidate>
+
+<section class="sec" id="sec-quien"><header><h2>Quién propone</h2><span class="tag">Se oculta durante la calificación</span></header><fieldset id="g-quien"></fieldset></section>
+
+<section class="sec" id="sec-idea"><header><h2>Tu idea</h2><span class="tag">El problema y la propuesta en palabras sencillas, sin siglas internas</span></header><fieldset id="g-idea"></fieldset></section>
+
+<style>
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.obj{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;cursor:pointer;background:var(--bg);display:grid;gap:4px;min-height:96px}
+.obj input{position:absolute;left:16px;top:16px;width:22px;height:22px;accent-color:var(--c)}
+.obj b{font-size:17px}.obj small{color:var(--mute);font-size:14px}
+.obj:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+</style>
+<section class="sec" id="sec-obj"><header data-objq><h2><span class="n"></span>¿Qué objetivos ataca tu idea? <span class="req">*</span></h2><span class="tag">Marca uno o varios. Por cada objetivo se abre su bloque de preguntas.</span></header>
+  <div class="objs" id="objs" role="group" aria-label="Objetivos"></div>
+  <fieldset id="g-obj"></fieldset>
+</section>
+
+<style>
+.ob{border-left:0;position:relative}
+.ob>header .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.ob>header h2{color:var(--c)}
+</style>
+<div id="blocks" style="display:grid;gap:22px"></div>
+
+<section class="sec" id="sec-fact"><header><h2>Cómo se haría</h2><span class="tag">Complejidad y tiempo. No te pedimos el costo: lo estiman Finanzas y Tecnología más adelante.</span></header><fieldset id="g-fact"></fieldset></section>
+
+<section class="sec" id="sec-opc"><header><h2>Secciones opcionales</h2><span class="badge">A validar con Grupo Aval</span></header>
+  <fieldset id="g-opc"></fieldset>
+</section>
+
+<style>
+.send{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--coral);color:#fff;font-weight:600;cursor:pointer;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.errs{background:color-mix(in srgb,var(--coral) 12%,var(--bg));border-radius:12px;padding:12px 16px}
+.errs ul{margin:6px 0 0;padding-left:20px}.errs a{color:var(--ink)}
+</style>
+<section class="sec" id="sec-send"><header><h2>Revisar y enviar</h2></header>
+  <div class="errs" id="errs" hidden></div>
+  <div class="send"><button class="btn" type="submit">Revisar y enviar</button><button class="btn alt" type="button" id="clr">Borrar respuestas</button></div>
+</section>
+</form>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(5,20,25,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg>div{background:var(--bg);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.dlg h2{font-size:28px}
+.dlg pre{background:var(--soft);border-radius:10px;padding:12px;font-size:13px;max-height:280px;overflow:auto;margin:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.kv div{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}.kv b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+  <h2 id="dlgT">Idea lista para enviar</h2>
+  <p style="margin:0">Así recibe el modelo tu idea: un perfil con la misma estructura para todas las ideas, más el detalle de cada objetivo que marcaste.</p>
+  <div class="kv" id="kv"></div>
+  <pre id="json"></pre>
+  <div class="send"><button class="btn" type="button" id="cpJ">Copiar JSON</button><button class="btn alt" type="button" id="cpT">Copiar fila para Excel</button><button class="btn alt" type="button" id="close">Volver al formulario</button><span id="cpMsg" class="tag"></span></div>
+  <small class="tag">Prototipo: no envía datos a ningún sistema. En producción se implementa en la herramienta de formularios que defina Grupo Aval.</small>
+</div></div>
+
+<script>
+{
+const ENT=["Banco de Bogotá","Banco de Occidente","Banco Popular","Banco AV Villas","Porvenir","Corficolombiana","Grupo Aval (holding)","Otra"];
+const AREAS=["Oficinas","Contact center","Canales digitales","Operaciones","Producto y mercadeo","Tecnología","Otra"];
+const SN=["Sí","No","No sé"];
+const OBJ=[
+ {k:"quejas",n:"Reducción de quejas",d:"Que el cliente no tenga que quejarse",c:"#e4572e",q:[
+  {id:"q_causa",t:"select",l:"¿Qué causa de queja ataca?",o:["Demoras en trámites o respuestas","Cobros no reconocidos o errores en cobros","Fallas en canales digitales","Información incompleta o confusa","Atención del asesor","Condiciones del producto","Fraude o seguridad","Otra"],r:1},
+  {id:"q_momento",t:"select",l:"¿En qué momento surge la queja?",o:["Vinculación","Uso diario o transacciones","Solicitud o trámite","Cobro o facturación","Reclamo en curso","Cancelación"],r:1},
+  {id:"q_enfoque",t:"radio",l:"¿Cuál es el enfoque de la idea?",o:["Prevenir que ocurra el problema","Resolver en el primer contacto","Resolver más rápido","Informar mejor al cliente"],r:1},
+  {id:"q_frec",t:"radio",l:"¿Con qué frecuencia ocurre el problema?",o:["Todos los días","Cada semana","Cada mes","Ocasionalmente","No sé"],r:1}]},
+ {k:"churn",n:"Reducción de churn",d:"Que quien se quiere ir decida quedarse",c:"#1f7a8c",q:[
+  {id:"c_prod",t:"select",l:"¿Qué producto está en riesgo de abandono?",o:["Cuenta de ahorros","Cuenta corriente","Tarjeta de crédito","Crédito de consumo","Crédito de vivienda","Inversión o pensión","Seguros","Varios productos"],r:1},
+  {id:"c_motivo",t:"select",l:"¿Qué motivo de abandono ataca?",o:["Tasas o costos","Mal servicio","Mejor oferta de la competencia","Experiencia digital deficiente","Problema no resuelto","Cambio en las necesidades del cliente","Otro"],r:1},
+  {id:"c_mom",t:"radio",l:"¿En qué momento actúa la idea?",o:["Prevención, antes de señales de riesgo","Al detectar señales de riesgo","Cuando el cliente pide cancelar","Después de cancelar (recuperación)"],r:1},
+  {id:"c_senal",t:"text",l:"¿Qué señal permitiría detectar al cliente en riesgo?",h:"Opcional. Ej.: 60 días sin usar la tarjeta.",m:150}]},
+ {k:"ux",n:"Experiencia de usuario",d:"Interacciones más fáciles y rápidas",c:"#2e8b57",q:[
+  {id:"u_mom",t:"select",l:"¿Qué momento del recorrido mejora?",o:["Conocer o elegir un producto","Vinculación","Uso diario","Solicitud de un trámite","Solución de un problema","Renovación o cancelación"],r:1},
+  {id:"u_gana",t:"select",l:"¿Qué gana el cliente?",o:["Menos pasos o menos tiempo","Menos requisitos o documentos","Información más clara","Atención personalizada","Disponibilidad 24/7","Otra"],r:1},
+  {id:"u_antes",t:"text",l:"Hoy vs. con tu propuesta (pasos o tiempo)",h:"Opcional. Ej.: Hoy: ir a oficina, 2 días → Propuesta: 3 minutos en la app.",m:150},
+  {id:"u_ind",t:"radio",l:"¿Qué indicador mejoraría?",o:["NPS","Satisfacción (CSAT)","Esfuerzo del cliente (CES)","Abandono del proceso","No sé"],r:1}]},
+ {k:"gastos",n:"Gastos operativos",d:"Resolver más con menos contactos y procesos manuales",c:"#b5651d",q:[
+  {id:"g_tipo",t:"select",l:"¿Qué tipo de ahorro genera?",o:["Automatizar una tarea manual","Evitar contactos o llamadas","Migrar a autoservicio","Eliminar reprocesos o errores","Reducir papel o insumos","Optimizar proveedores o terceros"],r:1},
+  {id:"g_proc",t:"text",l:"¿Qué proceso se afecta?",m:100,r:1},
+  {id:"g_vol",t:"radio",l:"¿Qué volumen aproximado tiene ese proceso?",o:["Menos de 1.000 casos al mes","1.000 a 10.000 al mes","10.000 a 100.000 al mes","Más de 100.000 al mes","No sé"],r:1},
+  {id:"g_rec",t:"select",l:"¿Qué recurso se libera?",o:["Horas de asesores","Horas de back office","Costos de terceros","Insumos físicos","Varios"],r:1}]}
+];
+OBJ.forEach(o=>{o.q.push(
+ {id:o.k+"_imp",t:"radio",l:"¿Qué tan grande sería el impacto en este objetivo?",o:["Bajo","Medio","Alto"],r:1},
+ {id:o.k+"_ev",t:"radio",l:"¿Tienes una cifra que lo respalde?",o:["Sí, con fuente","Sí, sin fuente","No tengo una cifra"],r:1,h:"Una cifra sin fuente suma lo mínimo en el puntaje."},
+ {id:o.k+"_evt",t:"text",l:"Escribe la cifra y de dónde sale",m:200,r:1,sub:1,show:v=>String(v[o.k+"_ev"]||"").startsWith("Sí")})});
+
+const G={
+ quien:[{id:"nombre",t:"text",l:"Nombre completo",m:80,r:1},{id:"entidad",t:"select",l:"Entidad",o:ENT,r:1},{id:"area",t:"select",l:"Área",o:AREAS,r:1}],
+ idea:[{id:"titulo",t:"text",l:"Título de la idea",h:"Máximo 10 palabras.",m:80,r:1},
+  {id:"problema",t:"area",l:"¿Qué problema vive hoy el cliente?",m:400,r:1},
+  {id:"propuesta",t:"area",l:"¿Qué propones?",m:600,r:1},
+  {id:"canal",t:"select",l:"Canal o punto de contacto",o:["Oficina","App móvil","Web","Contact center","Chat o WhatsApp","Cajero o corresponsal","Todos","Otro"],r:1},
+  {id:"segmento",t:"radio",l:"Segmento de cliente",o:["Personas","Pymes","Empresas","Todos"],r:1}],
+ obj:[{id:"principal",t:"radio",l:"¿Cuál es el objetivo principal?",h:"La idea se analiza en todos los objetivos que marcaste; el principal ayuda a priorizar.",o:[],r:1,show:v=>(v.objetivos||[]).length>1}],
+ fact:[{id:"mecanismo",t:"radio",l:"¿Cuál es el mecanismo principal de la idea?",o:["Tecnología","Proceso","Capacitación","Comunicación"],r:1},
+  {id:"herramienta",t:"radio",l:"¿Usa una herramienta o sistema que ya existe?",o:SN,r:1},
+  {id:"herr_cual",t:"text",l:"¿Cuál herramienta o sistema?",m:100,sub:1,show:v=>v.herramienta==="Sí"},
+  {id:"sistemas",t:"radio",l:"¿Cuántos sistemas habría que modificar?",o:["Ninguno","Uno","Varios","No sé"],r:1},
+  {id:"areas",t:"radio",l:"¿Cuántas áreas tendrían que participar?",o:["Una","2 o 3","Más de 3","No sé"],r:1},
+  {id:"tercero",t:"radio",l:"¿Depende de un proveedor o tercero?",o:SN,r:1},
+  {id:"tiempo",t:"radio",l:"¿En cuánto tiempo se verían resultados?",o:["Menos de 3 meses","3–6 meses","6–12 meses","Más de 12 meses","No sé"],r:1},
+  {id:"regulatorio",t:"radio",l:"¿Requiere un cambio regulatorio o normativo?",o:SN,r:1},
+  {id:"similar",t:"radio",l:"¿Conoces una iniciativa similar en curso en el Grupo?",o:SN,r:1},
+  {id:"lider",t:"select",l:"¿Qué área podría liderarla?",h:"Opcional.",o:[...AREAS,"No sé"]}],
+ opc:[{id:"inn_mercado",t:"radio",l:"Innovación · ¿Existe algo similar en el mercado?",o:["Sí, en otros bancos","Sí, en otras industrias","No que yo sepa"]},
+  {id:"inn_tipo",t:"radio",l:"Innovación · ¿Qué tipo de innovación es?",o:["Mejora de algo que ya tenemos","Adaptación de algo que existe afuera","Algo nuevo"]},
+  {id:"col_multi",t:"radio",l:"Colaboración · ¿Involucra a más de una entidad del Grupo?",o:["Sí","No"]},
+  {id:"col_ent",t:"checks",l:"¿Cuáles entidades?",o:ENT.slice(0,6),sub:1,show:v=>v.col_multi==="Sí"}]
+};
+
+const ALLQ=[];const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function qHTML(q){ALLQ.push(q);
+ const lab=`<span class="n"></span>${esc(q.l)}${q.r?' <span class="req" aria-label="obligatoria">*</span>':''}`;
+ const help=q.h?`<div class="help">${esc(q.h)}</div>`:"";
+ let ctl="";
+ if(q.t==="text")ctl=`<input type="text" id="${q.id}" name="${q.id}" maxlength="${q.m||200}" autocomplete="off">`;
+ else if(q.t==="area")ctl=`<textarea id="${q.id}" name="${q.id}" maxlength="${q.m}"></textarea><div class="cnt" data-c="${q.id}"></div>`;
+ else if(q.t==="select")ctl=`<select id="${q.id}" name="${q.id}"><option value="">Elige una opción</option>${q.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+ else ctl=`<div class="opts" id="${q.id}" role="${q.t==="checks"?"group":"radiogroup"}">${q.o.map((o,i)=>`<label><input type="${q.t==="checks"?"checkbox":"radio"}" name="${q.id}" value="${esc(o)}" id="${q.id}_${i}"><span>${esc(o)}</span></label>`).join("")}</div>`;
+ const isLab=q.t==="text"||q.t==="area"||q.t==="select";
+ return `<div class="q" data-q="${q.id}">${isLab?`<label for="${q.id}">${lab}</label>`:`<div class="lab" id="${q.id}_l">${lab}</div>`}${help}${ctl}</div>`;}
+for(const k of ["quien","idea","fact","opc","obj"])document.getElementById("g-"+k).innerHTML=G[k].map(qHTML).join("");
+document.getElementById("objs").innerHTML=OBJ.map(o=>`<label class="obj" style="--c:${o.c}"><input type="checkbox" name="objetivos" value="${o.k}" id="obj_${o.k}"><b>${esc(o.n)}</b><small>${esc(o.d)}</small></label>`).join("");
+document.getElementById("blocks").innerHTML=OBJ.map(o=>`<section class="sec ob" id="blk_${o.k}" style="--c:${o.c}" hidden><header><span class="dot"></span><h2>${esc(o.n)}</h2><span class="tag">6 preguntas de este objetivo</span></header><fieldset>${o.q.map(qHTML).join("")}</fieldset></section>`).join("");
+
+const f=document.getElementById("f");
+const val=()=>{const v={objetivos:[]};
+ for(const q of ALLQ){if(q.t==="radio"){const c=f.querySelector(`input[name="${q.id}"]:checked`);v[q.id]=c?c.value:""}
+  else if(q.t==="checks")v[q.id]=[...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);
+  else v[q.id]=f.elements[q.id].value.trim()}
+ v.objetivos=[...f.querySelectorAll('input[name="objetivos"]:checked')].map(x=>x.value);return v};
+
+function setPrincipal(v){const box=document.getElementById("principal");const cur=v.principal;
+ const sel=OBJ.filter(o=>v.objetivos.includes(o.k));
+ box.innerHTML=sel.map((o,i)=>`<label><input type="radio" name="principal" value="${o.k}" id="principal_${i}"${cur===o.k?" checked":""}><span>${esc(o.n)}</span></label>`).join("")}
+
+function visible(q,v){const sec=document.querySelector(`[data-q="${q.id}"]`).closest(".ob");
+ if(sec&&!v.objetivos.includes(sec.id.slice(4)))return false;return q.show?!!q.show(v):true}
+
+let lastObj="";
+function refresh(){const v=val();
+ const key=v.objetivos.join(",");if(key!==lastObj){lastObj=key;setPrincipal(v)}
+ OBJ.forEach(o=>document.getElementById("blk_"+o.k).hidden=!v.objetivos.includes(o.k));
+ let n=0,req=0,done=0;
+ for(const q of ALLQ){const el=document.querySelector(`[data-q="${q.id}"]`),vis=visible(q,v);el.hidden=!vis;if(!vis)continue;
+  el.querySelector(".n").textContent="";
+  if(q.r){req++;const x=v[q.id];if(Array.isArray(x)?x.length:x)done++}}
+ req++;if(v.objetivos.length)done++;
+ n=0;document.querySelectorAll("[data-q],[data-objq]").forEach(el=>{if(el.hidden)return;const q=el.dataset.q?ALLQ.find(x=>x.id===el.dataset.q):null;if(q&&q.sub)return;n++;el.querySelector(".n").textContent=n+". "});
+ document.getElementById("sQ").textContent=n;
+ const k=v.objetivos.length;document.getElementById("sT").textContent=k?(9+4*k)+"":"9+";
+ const p=Math.round(done/req*100);document.getElementById("sP").textContent=p+"%";document.getElementById("pBar").style.width=p+"%";
+ document.getElementById("sChips").innerHTML=k?OBJ.filter(o=>v.objetivos.includes(o.k)).map(o=>`<span class="chip" style="background:${o.c}">${esc(o.n)}${v.principal===o.k||k===1?" · principal":""}</span>`).join(""):'<small>Aún no has marcado objetivos.</small>';
+ document.querySelectorAll(".cnt").forEach(c=>{const q=ALLQ.find(x=>x.id===c.dataset.c);const L=(v[q.id]||"").length;c.textContent=L+" / "+q.m;c.classList.toggle("over",L>=q.m)});
+ save(v);return v}
+
+const KEY="fase2-form-dinamico";
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function apply(v){f.reset();lastObj="";
+ (v.objetivos||[]).forEach(k=>{const c=document.getElementById("obj_"+k);if(c)c.checked=true});
+ refresh();
+ for(const q of ALLQ){const x=v[q.id];if(x==null||x==="")continue;
+  if(q.t==="radio"){const c=[...f.querySelectorAll(`input[name="${q.id}"]`)].find(i=>i.value===x);if(c)c.checked=true}
+  else if(q.t==="checks")f.querySelectorAll(`input[name="${q.id}"]`).forEach(i=>i.checked=x.includes(i.value));
+  else f.elements[q.id].value=x}
+ lastObj="";refresh();
+ const c=[...f.querySelectorAll('input[name="principal"]')].find(i=>i.value===v.principal);if(c){c.checked=true;refresh()}}
+
+const SAMPLE={objetivos:["quejas","gastos"],principal:"quejas",nombre:"María Pérez",entidad:"Banco de Occidente",area:"Contact center",titulo:"Aviso proactivo de transferencias retenidas",
+ problema:"El cliente llama varias veces porque no sabe por qué su transferencia no ha llegado ni cuándo llegará.",
+ propuesta:"Enviar una notificación automática por app y SMS cuando una transferencia quede retenida, con el motivo y el tiempo estimado de solución.",
+ canal:"App móvil",segmento:"Personas",q_causa:"Información incompleta o confusa",q_momento:"Uso diario o transacciones",q_enfoque:"Informar mejor al cliente",q_frec:"Todos los días",quejas_imp:"Alto",quejas_ev:"Sí, sin fuente",quejas_evt:"Recibimos muchas llamadas diarias por este motivo en el contact center",
+ g_tipo:"Evitar contactos o llamadas",g_proc:"Atención de consultas por transferencias",g_vol:"10.000 a 100.000 al mes",g_rec:"Horas de asesores",gastos_imp:"Medio",gastos_ev:"No tengo una cifra",
+ mecanismo:"Tecnología",herramienta:"Sí",herr_cual:"Plataforma de notificaciones de la app",sistemas:"Uno",areas:"2 o 3",tercero:"No",tiempo:"3–6 meses",regulatorio:"No",similar:"No sé",lider:"Canales digitales"};
+
+const IMP={Bajo:1,Medio:3,Alto:5};
+function profile(v){const p={n_objetivos:v.objetivos.length,objetivo_principal:v.objetivos.length===1?v.objetivos[0]:v.principal};
+ OBJ.forEach(o=>{const on=v.objetivos.includes(o.k);p["impacto_"+o.k]=on?(IMP[v[o.k+"_imp"]]??null):null;p["evidencia_"+o.k]=on?(v[o.k+"_ev"]==="Sí, con fuente"?"con fuente":v[o.k+"_ev"]==="Sí, sin fuente"?"sin fuente":"sin cifra"):null});
+ Object.assign(p,{canal:v.canal,segmento:v.segmento,mecanismo:v.mecanismo,sistemas:v.sistemas,areas:v.areas,depende_tercero:v.tercero,tiempo:v.tiempo});return p}
+
+function errors(v){const out=[];if(!v.objetivos.length)out.push(["objs","Marca al menos un objetivo"]);
+ for(const q of ALLQ){if(!q.r||!visible(q,v))continue;const x=v[q.id];if(!(Array.isArray(x)?x.length:x))out.push([q.id,q.l])}return out}
+
+let last=null;
+f.addEventListener("input",refresh);f.addEventListener("change",refresh);
+f.addEventListener("submit",e=>{e.preventDefault();const v=refresh();const er=errors(v);const box=document.getElementById("errs");
+ document.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));
+ if(er.length){box.hidden=false;box.innerHTML=`<b>Faltan ${er.length} respuestas obligatorias</b><ul>${er.slice(0,8).map(([id,l])=>`<li><a href="#${id}">${esc(l)}</a></li>`).join("")}</ul>${er.length>8?"<small>y otras más.</small>":""}`;
+  er.forEach(([id])=>{const el=document.querySelector(`[data-q="${id}"]`)||document.getElementById(id);el&&el.classList.add("miss")});
+  (document.querySelector(`[data-q="${er[0][0]}"]`)||document.getElementById(er[0][0])).scrollIntoView({block:"center"});return}
+ box.hidden=true;
+ const det={};for(const q of ALLQ)if(visible(q,v))det[q.id]=v[q.id];
+ last={perfil:profile(v),objetivos:v.objetivos,respuestas:det};
+ document.getElementById("kv").innerHTML=[["Objetivos",v.objetivos.length],["Principal",OBJ.find(o=>o.k===last.perfil.objetivo_principal)?.n||"—"],["Preguntas respondidas",Object.values(det).filter(x=>Array.isArray(x)?x.length:x).length],["Tiempo para resultados",v.tiempo]].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+ document.getElementById("json").textContent=JSON.stringify(last,null,2);document.getElementById("cpMsg").textContent="";
+ document.getElementById("dlg").hidden=false;document.getElementById("cpJ").focus()});
+
+async function copy(t){const m=document.getElementById("cpMsg");try{await navigator.clipboard.writeText(t);m.textContent="Copiado."}catch(e){m.textContent="No se pudo copiar: selecciona el texto y cópialo."}}
+document.getElementById("cpJ").addEventListener("click",()=>last&&copy(JSON.stringify(last,null,2)));
+document.getElementById("cpT").addEventListener("click",()=>{if(!last)return;const row={...last.perfil};for(const q of ALLQ){const x=last.respuestas[q.id];row[q.id]=Array.isArray(x)?x.join("; "):(x??"")}
+ const ks=Object.keys(row),cl=s=>String(s??"").replace(/[\t\n\r]+/g," ");copy(ks.join("\t")+"\n"+ks.map(k=>cl(row[k])).join("\t"))});
+const closeD=()=>{document.getElementById("dlg").hidden=true};
+document.getElementById("close").addEventListener("click",closeD);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+document.getElementById("errs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);(document.querySelector(`[data-q="${id}"]`)||document.getElementById(id)).scrollIntoView({block:"center"})});
+const note=document.getElementById("demoNote");
+document.getElementById("blank").addEventListener("click",()=>{apply({objetivos:[]});note.textContent="Formulario en blanco."});
+document.getElementById("sample").addEventListener("click",()=>{apply(SAMPLE);note.textContent="Prototipo precargado con un ejemplo ilustrativo."});
+document.getElementById("clr").addEventListener("click",()=>{apply({objetivos:[]});note.textContent="Formulario en blanco."});
+
+window.claude?.hot?.snapshot?.(()=>val());
+const start=d=>{let v=d&&d.objetivos?d:null;if(!v){try{v=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+ if(v&&v.objetivos){apply(v);note.textContent=v.titulo===SAMPLE.titulo?"Prototipo precargado con un ejemplo ilustrativo.":"Se recuperó tu borrador guardado en este navegador."}else apply(SAMPLE)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
