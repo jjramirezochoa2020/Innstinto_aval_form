@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "vercel dev"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
-    "@vercel/blob": "^2.9.0"
+    "@vercel/blob": "^2.9.0",
+    "exceljs": "^4.4.0"
   }
 }

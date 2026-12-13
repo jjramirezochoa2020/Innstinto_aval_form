@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Descargar ideas · Formulario dinámico de ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/img/simbolo-innstinto-digital.png">
+<style>
+:root{--navy:#0B1F3A;--orange:#C94F22;--gray:#F4F6F8;--white:#FFFFFF;--line:color-mix(in srgb,var(--navy) 18%,var(--white));--mute:color-mix(in srgb,var(--navy) 72%,var(--white))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gray);color:var(--navy);font:400 16px/1.55 Montserrat,system-ui,sans-serif;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+.cob{background:var(--white);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);display:flex;align-items:center;gap:28px}
+.cob img{display:block;width:auto}.cob .aval{height:40px}.cob .inn{height:34px}.cob .sep{align-self:stretch;width:1px;background:var(--navy)}
+main{display:grid;place-items:start center;padding:clamp(24px,6vw,64px) 16px}
+.card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:8px;padding:clamp(20px,4vw,32px);width:min(100%,520px);display:grid;gap:16px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+h1{font-size:clamp(26px,4vw,32px);line-height:1.15;margin:0}
+p{margin:0}.help{font-size:14px;color:var(--mute)}
+label{font-weight:600}
+input{width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px;margin-top:8px}
+input:focus{border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:10px 22px;border-radius:6px;border:0;background:var(--orange);color:var(--white);font:700 16px Montserrat,sans-serif;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--orange) 88%,#000)}.btn:disabled{opacity:.6;cursor:default}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px}.check input{width:auto;min-height:0;margin:0;accent-color:var(--navy)}
+#msg:empty{display:none}#msg{background:var(--gray);border-radius:6px;padding:10px 14px;font-size:15px}
+#msg.err{background:color-mix(in srgb,var(--orange) 10%,var(--white));border-left:4px solid var(--orange)}
+</style>
+</head>
+<body>
+<div class="cob">
+  <img class="aval" src="/img/logo-grupo-aval.png" alt="Grupo Aval" width="137" height="40">
+  <span class="sep" aria-hidden="true"></span>
+  <img class="inn" src="/img/logo-innstinto-digital-navy.png" alt="INNSTINTO DIGITAL" width="136" height="34">
+</div>
+<main>
+<form class="card" id="f">
+  <span class="kick">Administración</span>
+  <h1>Descargar ideas recibidas</h1>
+  <p class="help">Genera un Excel con todas las ideas enviadas hasta ahora: una fila por idea, con el perfil y cada respuesta.</p>
+  <label>Clave de administración
+    <input type="password" id="token" autocomplete="current-password" required>
+  </label>
+  <label class="check"><input type="checkbox" id="remember"> Recordar la clave en este navegador</label>
+  <div class="row"><button class="btn" type="submit" id="go">Descargar Excel</button></div>
+  <p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+{
+const KEY="ideas-admin-token",f=document.getElementById("f"),t=document.getElementById("token"),rem=document.getElementById("remember"),btn=document.getElementById("go"),msg=document.getElementById("msg");
+const saved=localStorage.getItem(KEY);if(saved){t.value=saved;rem.checked=true}
+const say=(text,err)=>{msg.textContent=text;msg.className=err?"err":""};
+f.addEventListener("submit",async e=>{
+  e.preventDefault();const token=t.value.trim();if(!token)return t.focus();
+  if(rem.checked)localStorage.setItem(KEY,token);else localStorage.removeItem(KEY);
+  btn.disabled=true;btn.textContent="Generando…";say("");
+  try{
+    const r=await fetch("/api/ideas?formato=xlsx",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?"La clave no es correcta.":(j.error||"Error "+r.status))}
+    const blob=await r.blob();const name=(r.headers.get("Content-Disposition")||"").match(/filename="([^"]+)"/)?.[1]||"ideas.xlsx";
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    say("Listo: se descargó "+name+".");
+  }catch(err){say("No se pudo descargar: "+err.message,true)}
+  finally{btn.disabled=false;btn.textContent="Descargar Excel"}
+});
+}
+</script>
+</body>
+</html>
