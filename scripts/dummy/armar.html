@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Pasa cada borrador por el formulario real (public/index.html) y guarda el JSON que este enviaría.
+     Lo usa scripts/dummy/armar_ideas.sh; se sirve desde la raíz del proyecto. -->
+<html><body><pre id="out">trabajando</pre><script>
+(async()=>{
+ const KEY="fase2-form-dinamico",drafts=await (await fetch("/scripts/dummy/borradores-dummy.json")).json(),ideas=[],errores=[];
+ for(const [i,d] of drafts.entries()){
+  localStorage.setItem(KEY,JSON.stringify(d));
+  const fr=document.createElement("iframe");fr.src="/public/index.html?n="+i;document.body.appendChild(fr);
+  await new Promise(r=>fr.onload=r);await new Promise(r=>setTimeout(r,30));
+  const doc=fr.contentDocument;doc.getElementById("f").requestSubmit();
+  if(doc.getElementById("dlg").hidden)errores.push({i,titulo:d.titulo,faltan:doc.getElementById("errs").innerText});
+  else ideas.push(JSON.parse(doc.getElementById("json").textContent));
+  fr.remove();
+ }
+ document.getElementById("out").textContent=JSON.stringify({ideas,errores});
+})().catch(e=>document.getElementById("out").textContent="ERROR "+e);
+</script></body></html>

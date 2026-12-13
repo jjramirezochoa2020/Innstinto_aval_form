@@ -1,17 +1,26 @@
 // POST /api/ideas  → guarda una idea (JSON) en Vercel Blob.
 // GET  /api/ideas  → lista todas las ideas; requiere el header "Authorization: Bearer <ADMIN_TOKEN>".
 // GET  /api/ideas?formato=xlsx → las mismas ideas como archivo de Excel (una fila por idea).
-import { put, list, get } from "@vercel/blob";
+//      Ambos aceptan ?lote=<nombre> para traer solo un lote (p. ej. ?lote=dummy).
+// DELETE /api/ideas?lote=<nombre> → borra todas las ideas de ese lote (requiere ADMIN_TOKEN).
+// Lotes: solo un POST con ADMIN_TOKEN puede marcar una idea con "lote" (p. ej. datos de prueba);
+// se guarda en ideas/<lote>/ para poder listarlo o borrarlo de una vez.
+import { put, list, get, del } from "@vercel/blob";
 import ExcelJS from "exceljs";
 import { randomUUID } from "node:crypto";
 
 const PREFIX = "ideas/";
 const MAX_BYTES = 100_000;
+const LOTE_RE = /^[a-z0-9-]{1,30}$/;
 
 export default async function handler(req, res) {
   // Al conectar un Blob store, Vercel agrega BLOB_STORE_ID (y credenciales OIDC);
   // BLOB_READ_WRITE_TOKEN solo existe si se pidió un token de lectura/escritura.
   const hasStore = Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
+  const admin = process.env.ADMIN_TOKEN;
+  const isAdmin = Boolean(admin) && req.headers.authorization === `Bearer ${admin}`;
+  const loteParam = typeof req.query?.lote === "string" ? req.query.lote : "";
+  if (loteParam && !LOTE_RE.test(loteParam)) return res.status(400).json({ error: "Lote no válido" });
 
   if (req.method === "POST") {
     const body = typeof req.body === "string" ? safeParse(req.body) : req.body;
@@ -22,35 +31,38 @@ export default async function handler(req, res) {
 
     const recibida = new Date().toISOString();
     const id = `${recibida.slice(0, 10)}-${randomUUID().slice(0, 8)}`;
-    const record = { id, recibida, perfil: body.perfil ?? null, objetivos: body.objetivos, respuestas: body.respuestas };
+    const lote = isAdmin && typeof body.lote === "string" && LOTE_RE.test(body.lote) ? body.lote : null;
+    const record = { id, recibida, ...(lote && { lote }), perfil: body.perfil ?? null, objetivos: body.objetivos, respuestas: body.respuestas };
 
     if (!hasStore) {
       console.warn("Blob store no conectado; idea no almacenada:", JSON.stringify(record));
       return res.status(200).json({ ok: true, stored: false, id });
     }
     try {
-      await put(`${PREFIX}${id}.json`, JSON.stringify(record, null, 2), {
+      await put(`${PREFIX}${lote ? lote + "/" : ""}${id}.json`, JSON.stringify(record, null, 2), {
         access: "private", contentType: "application/json", addRandomSuffix: true,
       });
     } catch (err) {
       console.error("No se pudo guardar la idea en Blob:", err, JSON.stringify(record));
       return res.status(500).json({ error: "No se pudo guardar la idea. Intenta de nuevo en unos minutos." });
     }
-    return res.status(201).json({ ok: true, stored: true, id });
+    return res.status(201).json({ ok: true, stored: true, id, ...(lote && { lote }) });
+  }
+
+  if (req.method === "DELETE") {
+    if (!isAdmin) return res.status(401).json({ error: "No autorizado" });
+    if (!hasStore) return res.status(503).json({ error: "Almacenamiento no configurado" });
+    if (!loteParam) return res.status(400).json({ error: "Indica el lote a borrar: ?lote=<nombre>" });
+    const blobs = await listAll(`${PREFIX}${loteParam}/`);
+    for (let i = 0; i < blobs.length; i += 100) await del(blobs.slice(i, i + 100).map(b => b.url));
+    return res.status(200).json({ ok: true, lote: loteParam, borradas: blobs.length });
   }
 
   if (req.method === "GET") {
-    const admin = process.env.ADMIN_TOKEN;
-    if (!admin || req.headers.authorization !== `Bearer ${admin}`) return res.status(401).json({ error: "No autorizado" });
+    if (!isAdmin) return res.status(401).json({ error: "No autorizado" });
     if (!hasStore) return res.status(503).json({ error: "Almacenamiento no configurado" });
-    const blobs = [];
-    let cursor;
-    do {
-      const page = await list({ prefix: PREFIX, cursor });
-      blobs.push(...page.blobs);
-      cursor = page.hasMore ? page.cursor : undefined;
-    } while (cursor);
-    const ideas = await Promise.all(blobs.map(async b => {
+    const blobs = await listAll(loteParam ? `${PREFIX}${loteParam}/` : PREFIX);
+    const ideas = await mapLimit(blobs, 5, b => retry(async () => {
       const r = await get(b.pathname, { access: "private" });
       return r && r.statusCode === 200 ? new Response(r.stream).json() : null;
     }));
@@ -67,8 +79,39 @@ export default async function handler(req, res) {
     return res.status(200).json({ total: ok.length, ideas: ok });
   }
 
-  res.setHeader("Allow", "GET, POST");
+  res.setHeader("Allow", "GET, POST, DELETE");
   return res.status(405).json({ error: "Método no permitido" });
+}
+
+async function listAll(prefix) {
+  const blobs = [];
+  let cursor;
+  do {
+    const page = await list({ prefix, cursor });
+    blobs.push(...page.blobs);
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return blobs;
+}
+
+// Reintenta ante errores pasajeros (p. ej. el límite de operaciones por segundo de Blob).
+async function retry(fn, tries = 4) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (err) {
+      if (i >= tries) throw err;
+      await new Promise(r => setTimeout(r, 500 * 2 ** i));
+    }
+  }
+}
+
+// Como Promise.all, pero con a lo sumo `n` lecturas a la vez (límite de operaciones de Blob).
+async function mapLimit(items, n, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+    while (next < items.length) { const i = next++; out[i] = await fn(items[i]); }
+  }));
+  return out;
 }
 
 // Una fila por idea: id, fecha, objetivos, el perfil y cada respuesta (mismas columnas que "Copiar fila para Excel").
@@ -84,12 +127,13 @@ export async function toXlsx(ideas) {
   ws.columns = [
     { header: "id", key: "id", width: 22 },
     { header: "recibida", key: "recibida", width: 20 },
+    { header: "lote", key: "lote", width: 10 },
     { header: "objetivos", key: "objetivos", width: 22 },
     ...perfilKeys.map(k => ({ header: k, key: "p_" + k, width: 16 })),
     ...respKeys.map(k => ({ header: k, key: "r_" + k, width: ["problema", "propuesta"].includes(k) ? 60 : 24 })),
   ];
   for (const i of ideas) {
-    const row = { id: i.id, recibida: i.recibida ? new Date(i.recibida) : "", objetivos: cell(i.objetivos) };
+    const row = { id: i.id, recibida: i.recibida ? new Date(i.recibida) : "", lote: i.lote ?? "", objetivos: cell(i.objetivos) };
     perfilKeys.forEach(k => { row["p_" + k] = cell(i.perfil?.[k]); });
     respKeys.forEach(k => { row["r_" + k] = cell(i.respuestas?.[k]); });
     ws.addRow(row);

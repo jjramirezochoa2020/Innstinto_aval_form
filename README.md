@@ -56,6 +56,33 @@ curl -H "Authorization: Bearer $ADMIN_TOKEN" https://TU-PROYECTO.vercel.app/api/
 
 La respuesta trae `{ total, ideas: [...] }`, ordenadas por fecha. Cada idea tiene `id`, `recibida`, `perfil`, `objetivos` y `respuestas`. Los archivos también se ven en el panel de Vercel, en **Storage → Blob**.
 
+## Ideas de prueba (lote dummy)
+
+`scripts/dummy/` trae 300 ideas ficticias para probar el modelo antes de tener ideas reales:
+
+| Categoría | Ideas | Qué tienen |
+|---|---|---|
+| normal | 135 (45 %) | Ideas coherentes y realistas |
+| similar | 75 (25 %) | 25 grupos de 3 ideas que dicen lo mismo con otras palabras, de entidades distintas |
+| ambiciosa | 60 (20 %) | Alcance o metas poco realistas, impacto alto en todo, cifras grandiosas sin fuente y plazos optimistas |
+| inconsistente | 30 (10 %) | Respuestas que se contradicen entre sí o con el texto (canal, segmento, plazos, cifras, etc.) |
+
+La respuesta correcta de cada idea está en `scripts/dummy/etiquetas-dummy.csv` (categoría, grupo de similitud y motivo), unida por título. Esa etiqueta **no** se sube al almacenamiento: el modelo no la ve.
+
+Las ideas se guardan en `ideas/dummy/`, llevan `lote: "dummy"` (columna `lote` en el Excel) y se cargan o borran de una vez:
+
+```bash
+# Cargar las 300 ideas (la API debe estar desplegada)
+ADMIN_TOKEN=<clave> node scripts/dummy/cargar.mjs https://TU-PROYECTO.vercel.app
+
+# Borrarlas todas cuando empiecen las ideas reales
+ADMIN_TOKEN=<clave> node scripts/dummy/cargar.mjs https://TU-PROYECTO.vercel.app --borrar
+```
+
+Solo las solicitudes con `ADMIN_TOKEN` pueden marcar una idea con lote, así que el formulario público no puede crear ideas dummy. El Excel de un solo lote: `GET /api/ideas?formato=xlsx&lote=dummy`.
+
+Para regenerar los datos: `python3 scripts/dummy/generar_borradores.py` (semillas escritas a mano en ese archivo y en `semillas_extra.py`; el resto al azar con semilla fija) y luego `sh scripts/dummy/armar_ideas.sh`, que pasa cada borrador por el formulario real en Chrome sin interfaz para obtener el mismo JSON que este envía.
+
 ## Desarrollo local
 
 ```bash
@@ -71,4 +98,4 @@ Sin un Blob store conectado, el envío responde OK pero **no guarda** la idea: e
 
 ## Límites del plan gratuito (Hobby)
 
-1 GB de almacenamiento y 2.000 operaciones avanzadas al mes (cada idea guardada usa una; cada consulta de la lista, otra). Al superar un límite no se cobra, pero Blob deja de responder hasta que pasen 30 días. Para unos cientos de ideas al mes sobra.
+1 GB de almacenamiento, 2.000 operaciones avanzadas y 10.000 simples al mes. Cada idea guardada usa una avanzada; cada descarga del Excel o de la lista usa una avanzada más una simple por idea guardada (con 300 ideas, unas 30 descargas al mes). Al superar un límite no se cobra, pero Blob deja de responder hasta que pasen 30 días.

@@ -1,0 +1,301 @@
+﻿n,titulo,categoria,grupo_similar,detalle,entidad,nombre
+1,Ampliación de cupo sin papeleo,normal,,,Banco de Bogotá,Hernán Díaz Moreno
+2,Contratar 5.000 asesores para eliminar filas,ambiciosa,,Alcance o meta poco realista; promete: cero filas en todo el país,Banco de Bogotá,Catalina Ortiz Jiménez
+3,Mesa única para clientes empresariales,normal,,,Banco de Bogotá,Sebastián Suárez Suárez
+4,App con letra grande y menos opciones,similar,G24,Casi igual a las otras ideas del grupo G24,Grupo Aval (holding),Diana Gómez Suárez
+5,Cita virtual con el gerente de la oficina,normal,,,Banco de Bogotá,Alejandro Mejía Rojas
+6,Encuesta de un clic después de cada atención,normal,,,Banco AV Villas,Marcela Ramírez Torres
+7,Créditos sin intereses a pymes por cinco años,ambiciosa,,Alcance o meta poco realista; promete: todas las pymes del país serían clientes,Corficolombiana,Felipe López Pérez
+8,Bot de preguntas frecuentes en la aplicación,similar,G01,Casi igual a las otras ideas del grupo G01,Corficolombiana,Felipe Ospina Suárez
+9,Cupo de la tarjeta en tiempo real,similar,G15,Casi igual a las otras ideas del grupo G15,Banco de Bogotá,Óscar Quintero Torres
+10,Reconocimiento facial en todo el país,ambiciosa,,Alcance o meta poco realista; promete: eliminaría el fraude con tarjetas,Otra,Andrés Vargas Restrepo
+11,Retiros fallidos sin reclamo,similar,G14,Casi igual a las otras ideas del grupo G14,Banco de Bogotá,Adriana Martínez Sánchez
+12,Viajes gratis para todos los clientes,ambiciosa,,Alcance o meta poco realista; promete: lealtad absoluta,Banco AV Villas,Ricardo Ospina Pérez
+13,Fusionar todos los contact centers en un mes,ambiciosa,,Alcance o meta poco realista; promete: ahorro del 60 % en un mes,Corficolombiana,Daniela Castro Gómez
+14,Una sola app para todo el Grupo en dos meses,ambiciosa,,Alcance o meta poco realista; promete: duplicaría el uso digital,Corficolombiana,Hernán Martínez Salazar
+15,Pago de nómina para pymes en el portal,normal,,,Banco AV Villas,Juliana Ortiz Rojas
+16,Mesa de coordinación para clientes corporativos,inconsistente,,"El texto involucra cinco áreas, pero marca que participa una sola.",Otra,Santiago Ospina Pérez
+17,Capacitación a corresponsales bancarios,normal,,,Banco de Occidente,Esteban Torres Castro
+18,Mensajes de estado en caídas de la app,normal,,,Banco de Bogotá,Julián Gómez Ospina
+19,Seguimiento posterior a la atención de quejas,similar,G06,Casi igual a las otras ideas del grupo G06,Banco de Bogotá,Diana Quintero Hernández
+20,Crédito rotativo con renovación automática para pymes,normal,,,Banco Popular,Mauricio López Torres
+21,Red de pagos propia que reemplace a las del país,ambiciosa,,Alcance o meta poco realista; promete: ahorro total en costos de redes,Banco de Occidente,Andrés Moreno Ortiz
+22,Ruta de atención para víctimas de fraude,normal,,,Banco de Bogotá,Mauricio Gómez Torres
+23,Solicitud de chequeras en línea,normal,,,Banco de Occidente,Esteban Ramírez Rodríguez
+24,Automatizar conciliaciones de tesorería,inconsistente,,"El texto es de ahorro operativo, pero solo marca el objetivo de reducción de churn.",Grupo Aval (holding),Juliana Suárez Gómez
+25,Consultas de saldo por WhatsApp,inconsistente,,"El texto es sobre WhatsApp, pero el canal marcado es Cajero o corresponsal.",Banco de Occidente,Paola Sánchez Quintero
+26,Reducir llamadas por estado de trámites,inconsistente,,"Dice que evita llamadas, pero el recurso liberado marcado son insumos físicos.",Porvenir,Marcela Rodríguez García
+27,Ajustar el texto del SMS de compras,inconsistente,,Un cambio de texto de un SMS marcado con más de 12 meses de implementación.,Porvenir,Alejandro Ramírez Salazar
+28,Asesor humano personal 24/7 para cada cliente,ambiciosa,,Alcance o meta poco realista; promete: satisfacción del 100 %,Banco de Occidente,Paola Cárdenas Martínez
+29,Renovación digital de seguros,normal,,,Grupo Aval (holding),Juliana García Díaz
+30,Devolución automática de comisiones por fallas,normal,,,Porvenir,Felipe Restrepo Quintero
+31,Asesoría en pensión antes de los 50,normal,,,Banco de Bogotá,Natalia Vargas Castro
+32,Tarjeta virtual inmediata al aprobar,normal,,,Porvenir,Daniela Moreno Torres
+33,Precancelación de créditos sin llamadas,normal,,,Porvenir,Paola Ortiz Pérez
+34,Un solo número de atención,normal,,,Banco de Bogotá,Ricardo Suárez Hernández
+35,Lanzar un banco digital nuevo en 60 días,ambiciosa,,Alcance o meta poco realista; promete: un millón de clientes en el primer mes,Banco de Bogotá,Felipe Ortiz Salazar
+36,Alerta de saldo bajo,normal,,,Corficolombiana,Camilo Rojas Mejía
+37,Chat inteligente para resolver dudas,similar,G01,Casi igual a las otras ideas del grupo G01,Banco Popular,Lorena Pérez Ortiz
+38,Separar el dinero por metas en la cuenta,similar,G03,Casi igual a las otras ideas del grupo G03,Banco de Bogotá,Juliana Quintero Díaz
+39,Reverso automático cuando el cajero no entrega dinero,similar,G14,Casi igual a las otras ideas del grupo G14,Banco AV Villas,Luisa Sánchez Jiménez
+40,Plantillas de respuesta a reclamos en lenguaje claro,normal,,,Banco de Occidente,Luisa Hernández López
+41,Línea exclusiva para reportar fraude,similar,G05,Casi igual a las otras ideas del grupo G05,Otra,Catalina Ramírez Ramírez
+42,Recordatorio de vencimiento de CDT,normal,,,Porvenir,Esteban López Pérez
+43,Explicación clara de seguros incluidos,normal,,,Otra,Lorena Cárdenas Mejía
+44,Alivio de cuotas en emergencias,normal,,,Grupo Aval (holding),Camilo Hernández Hernández
+45,Nuevo core bancario para todo el Grupo en tres meses,ambiciosa,,Alcance o meta poco realista; promete: reduciría a cero las fallas tecnológicas,Banco de Bogotá,Valentina Moreno Vargas
+46,Avisos de SOAT e impuestos vehiculares,similar,G08,Casi igual a las otras ideas del grupo G08,Banco AV Villas,Hernán Castro Quintero
+47,Reducción de llamadas por clave dinámica,normal,,,Banco AV Villas,Mauricio Ospina Ramírez
+48,Agenda de citas para asesoría de vivienda,normal,,,Porvenir,Paola Suárez Gómez
+49,Retos de ahorro con recompensas,similar,G12,Casi igual a las otras ideas del grupo G12,Porvenir,Mónica Pérez Restrepo
+50,Contraoferta al trasladar el crédito de vivienda,similar,G22,Casi igual a las otras ideas del grupo G22,Banco AV Villas,Ricardo Castro Rodríguez
+51,Marketplace propio del Grupo,ambiciosa,,Alcance o meta poco realista; promete: ventas comparables a los líderes del mercado,Grupo Aval (holding),Laura Gómez Díaz
+52,Turno virtual para oficinas,normal,,,Banco de Occidente,Hernán Cárdenas Cárdenas
+53,Firma digital en concesionarios,similar,G11,Casi igual a las otras ideas del grupo G11,Banco Popular,Natalia Ospina Castro
+54,Débito automático con aviso previo,normal,,,Banco Popular,Óscar Suárez López
+55,Eliminar todas las comisiones y cuotas de manejo,ambiciosa,,Alcance o meta poco realista; promete: acabaría con las quejas por cobros y con la fuga de clientes,Banco AV Villas,Julián Salazar Sánchez
+56,Cero papel en todo el Grupo en un mes,ambiciosa,,Alcance o meta poco realista; promete: ahorro de miles de millones en un mes,Banco de Occidente,Ricardo Rojas Moreno
+57,Explicación del rechazo de crédito,normal,,,Banco Popular,Natalia Suárez Quintero
+58,Cita previa para trámites de pensión,normal,,,Banco AV Villas,Ricardo Quintero Mejía
+59,Asesor a domicilio para todos los clientes,ambiciosa,,Alcance o meta poco realista; promete: subiría la satisfacción al 100 %,Banco AV Villas,Catalina Díaz Ortiz
+60,Proyección de mesada pensional,similar,G16,Casi igual a las otras ideas del grupo G16,Porvenir,Valentina López Hernández
+61,Reactivación de cuentas inactivas con beneficio,normal,,,Corficolombiana,Carlos Rodríguez Moreno
+62,Paz y salvo automático al terminar el crédito,normal,,,Banco de Occidente,Adriana Ospina Rojas
+63,Back office automatizado al 100 % en un trimestre,ambiciosa,,Alcance o meta poco realista; promete: eliminaría el 100 % del trabajo manual,Porvenir,Lorena Ospina García
+64,Notificación de cupo liberado,similar,G15,Casi igual a las otras ideas del grupo G15,Banco de Occidente,Julián Gómez Pérez
+65,Prellenado de formularios con datos existentes,normal,,,Porvenir,Carlos Ospina Hernández
+66,Reducir reprocesos en la apertura de cuentas,normal,,,Banco de Occidente,Natalia Torres Mejía
+67,Token empresarial sin llamadas al soporte,similar,G13,Casi igual a las otras ideas del grupo G13,Otra,Ricardo Suárez Salazar
+68,Plan de pagos para clientes en mora temprana,normal,,,Banco de Occidente,Ricardo Cárdenas Gómez
+69,Bienvenida guiada para empresas pequeñas,similar,G20,Casi igual a las otras ideas del grupo G20,Banco Popular,Adriana Restrepo Gómez
+70,Notificación antes del cobro de cuota de manejo,normal,,,Banco AV Villas,Paola Salazar Quintero
+71,Alerta temprana de inactividad en tarjetas,normal,,,Otra,Natalia Rojas Ospina
+72,Bolsillos de ahorro dentro de la cuenta,similar,G03,Casi igual a las otras ideas del grupo G03,Banco Popular,Esteban Suárez Restrepo
+73,Simulador de compra de cartera,normal,,,Banco de Bogotá,Carolina Pérez Vargas
+74,Atención por chat con la plataforma actual,inconsistente,,"El texto dice que usa la plataforma existente, pero marca que no usa una herramienta existente.",Corficolombiana,Diana Moreno López
+75,Moneda digital propia del Grupo,ambiciosa,,Alcance o meta poco realista; promete: eliminaría los costos de las redes de pago,Banco de Occidente,Esteban García Martínez
+76,Abono más rápido de cheques,normal,,,Banco AV Villas,Valentina Quintero Vargas
+77,Cero papel en contratos de productos,normal,,,Porvenir,Natalia Cárdenas Pérez
+78,Cancelación digital con encuesta de motivo,normal,,,Grupo Aval (holding),Catalina Díaz Rojas
+79,Aviso de fecha de pago en WhatsApp,similar,G18,Casi igual a las otras ideas del grupo G18,Porvenir,Alejandro Hernández Quintero
+80,Crédito de vehículo firmado en el concesionario,similar,G11,Casi igual a las otras ideas del grupo G11,Grupo Aval (holding),Felipe Ramírez Salazar
+81,Agilizar el desembolso de créditos,inconsistente,,"La queja es por demoras, pero la causa marcada es fraude o seguridad.",Banco Popular,Mauricio Mejía Quintero
+82,Precios según el estado de ánimo del cliente,ambiciosa,,Alcance o meta poco realista; promete: conversión del 100 % de las ofertas,Banco AV Villas,Carlos López Restrepo
+83,Cambiar la cultura del Grupo con un taller,ambiciosa,,Alcance o meta poco realista; promete: transformación cultural total en un mes,Banco de Bogotá,Carlos Salazar Rojas
+84,Confirmar con el cliente la solución del reclamo,similar,G06,Casi igual a las otras ideas del grupo G06,Banco de Occidente,Alejandro Martínez Sánchez
+85,IA que invierte todo el dinero del cliente,ambiciosa,,Alcance o meta poco realista; promete: rentabilidad garantizada para todos,Banco de Occidente,Julián Díaz Hernández
+86,Respuestas sugeridas para asesores de chat,normal,,,Banco de Bogotá,Adriana Vargas Salazar
+87,Sobres virtuales para metas de ahorro,similar,G03,Casi igual a las otras ideas del grupo G03,Banco AV Villas,Julián Suárez Restrepo
+88,Aviso de cambios en tasas y tarifas,normal,,,Otra,Felipe Torres Mejía
+89,Bloqueo temporal de tarjeta desde la app,normal,,,Banco de Bogotá,Andrés Castro Rodríguez
+90,Respuesta a cualquier reclamo en cinco minutos,ambiciosa,,Alcance o meta poco realista; promete: cero reclamos ante la superintendencia,Banco de Bogotá,Óscar Mejía Sánchez
+91,Gemelo digital de cada cliente,ambiciosa,,Alcance o meta poco realista; promete: predicción total del comportamiento,Porvenir,Luisa Sánchez Mejía
+92,Encuesta de salida en cancelaciones en oficina,normal,,,Banco de Occidente,Ana Martínez Quintero
+93,Alertas de vencimientos del vehículo,similar,G08,Casi igual a las otras ideas del grupo G08,Porvenir,Alejandro Gómez Restrepo
+94,Cero quejas en un año,ambiciosa,,Alcance o meta poco realista; promete: eliminaría el 100 % de las quejas,Banco de Occidente,David García Hernández
+95,Automatizar certificados bancarios,normal,,,Banco Popular,Carolina Castro Moreno
+96,Paquete de bienvenida para jóvenes,normal,,,Banco de Occidente,Felipe López Rojas
+97,Capacitación en empatía para el contact center,normal,,,Banco de Bogotá,Diana Vargas Ramírez
+98,Pagos con chip implantado,ambiciosa,,Alcance o meta poco realista; promete: cero pérdidas de tarjetas,Banco de Bogotá,Laura López Ortiz
+99,Asistente que negocia todas las deudas del cliente,ambiciosa,,Alcance o meta poco realista; promete: eliminaría la mora en todo el sistema,Banco Popular,Alejandro Cárdenas Díaz
+100,Duplicar el NPS en tres meses,ambiciosa,,Alcance o meta poco realista; promete: nps de 90 en tres meses,Porvenir,Diana Suárez Quintero
+101,Tablero de quejas para líderes,normal,,,Banco de Occidente,Daniela Rojas Ramírez
+102,Integración del core con el CRM y la app,inconsistente,,"El texto integra tres sistemas, pero marca que no hay que modificar ninguno.",Banco de Bogotá,Valentina Cárdenas Sánchez
+103,Priorizar correos de empresas con IA,similar,G21,Casi igual a las otras ideas del grupo G21,Banco de Bogotá,Carlos López Hernández
+104,Modo sencillo de la app para adultos mayores,similar,G24,Casi igual a las otras ideas del grupo G24,Banco de Occidente,Catalina Ramírez Quintero
+105,Cuenta para estudiantes universitarios,inconsistente,,"La idea es para estudiantes, pero el segmento marcado es Empresas.",Banco Popular,Mónica Moreno Salazar
+106,Levantamiento de prenda de vehículo en línea,normal,,,Banco de Occidente,Laura Gómez Castro
+107,Juegos de educación financiera en la app,similar,G12,Casi igual a las otras ideas del grupo G12,Grupo Aval (holding),Hernán Sánchez Gómez
+108,Desembolso educativo en línea,similar,G19,Casi igual a las otras ideas del grupo G19,Banco AV Villas,Valentina Sánchez Rojas
+109,Chatbot para estado de solicitudes de crédito,normal,,,Banco de Bogotá,Alejandro Moreno López
+110,Diez segundos de espera máxima en todos los canales,ambiciosa,,Alcance o meta poco realista; promete: satisfacción del 100 %,Banco AV Villas,Mónica Moreno Restrepo
+111,Asesor dedicado para pymes en riesgo de fuga,normal,,,Banco de Bogotá,David Gómez Gómez
+112,Beneficios para tarjetahabientes de Porvenir,inconsistente,,Porvenir es un fondo de pensiones y cesantías; no emite tarjetas de crédito.,Porvenir,Lorena Rodríguez Díaz
+113,Devolución de saldos a favor sin trámite,normal,,,Banco Popular,Luisa Castro Restrepo
+114,Crédito educativo con pago directo a la universidad,similar,G19,Casi igual a las otras ideas del grupo G19,Banco de Bogotá,Laura Salazar Mejía
+115,Oficinas convertidas en coworking gratuito,ambiciosa,,Alcance o meta poco realista; promete: visitas diarias de todos los clientes,Porvenir,Camilo Rojas Ramírez
+116,Programar transferencias mensuales,similar,G25,Casi igual a las otras ideas del grupo G25,Banco AV Villas,Daniela Torres Ortiz
+117,Llamada de seguimiento después del reclamo,similar,G06,Casi igual a las otras ideas del grupo G06,Corficolombiana,Catalina Moreno Torres
+118,Desbloqueo de token empresarial en línea,similar,G13,Casi igual a las otras ideas del grupo G13,Corficolombiana,Marcela Pérez Pérez
+119,Transferencias programadas recurrentes,similar,G25,Casi igual a las otras ideas del grupo G25,Corficolombiana,Adriana Restrepo Mejía
+120,Detección de clientes en riesgo de irse,inconsistente,,La señal de riesgo descrita (cliente leal y activo) no indica riesgo de fuga.,Porvenir,Diana Martínez Hernández
+121,Vista simplificada para clientes mayores,similar,G24,Casi igual a las otras ideas del grupo G24,Banco de Bogotá,Diana Castro Ramírez
+122,Priorizar llamadas según urgencia,normal,,,Banco de Occidente,Valentina Suárez Rojas
+123,Diagnóstico financiero para pymes,normal,,,Banco Popular,Diana Torres Martínez
+124,Robots humanoides en los cajeros,ambiciosa,,Alcance o meta poco realista; promete: atención perfecta en cajeros,Banco de Occidente,Ricardo Vargas Rojas
+125,Aviso proactivo de transferencias retenidas,normal,,,Banco de Occidente,Carolina Ortiz Mejía
+126,Adelanto de nómina,similar,G04,Casi igual a las otras ideas del grupo G04,Banco de Occidente,Laura Gómez Pérez
+127,Cambio de fecha de pago de la tarjeta,normal,,,Banco de Bogotá,Laura Gómez Ospina
+128,Gestión de quejas por correspondencia certificada,normal,,,Banco de Bogotá,Valentina Rojas Cárdenas
+129,Gamificación para aprender finanzas,similar,G12,Casi igual a las otras ideas del grupo G12,Banco Popular,Lorena Pérez Sánchez
+130,Atención inmediata a víctimas de fraude,similar,G05,Casi igual a las otras ideas del grupo G05,Porvenir,Andrés Pérez Mejía
+131,Autogestión del token para empresas,similar,G13,Casi igual a las otras ideas del grupo G13,Grupo Aval (holding),Ricardo Cárdenas López
+132,Lenguaje claro en extractos de tarjeta,normal,,,Banco de Bogotá,Ana Castro Martínez
+133,Cuenta de ahorro programado para metas,normal,,,Porvenir,Luisa Torres Rojas
+134,Oficinas en el metaverso,ambiciosa,,Alcance o meta poco realista; promete: atraería a millones de clientes jóvenes,Banco de Occidente,Paola Quintero Ramírez
+135,Validación automática de soportes de ingresos,normal,,,Banco de Occidente,Santiago Martínez Gómez
+136,Atención con realidad aumentada en cada casa,ambiciosa,,Alcance o meta poco realista; promete: experiencia perfecta,Porvenir,Paola Rodríguez Rojas
+137,Puntos que no se vencen,normal,,,Banco de Bogotá,Catalina Vargas Ortiz
+138,Blockchain para todas las transacciones,ambiciosa,,Alcance o meta poco realista; promete: eliminaría el 100 % del fraude,Banco AV Villas,Adriana Moreno Rodríguez
+139,Guía de documentos antes de ir a la oficina,normal,,,Otra,Carolina Díaz Mejía
+140,Pago de impuestos desde la app,normal,,,Banco AV Villas,Santiago Sánchez Rojas
+141,Usar los puntos desde el celular,similar,G23,Casi igual a las otras ideas del grupo G23,Banco Popular,David Díaz Cárdenas
+142,Satélites propios para zonas rurales,ambiciosa,,Alcance o meta poco realista; promete: bancarizaría a todo el país en un año,Banco de Bogotá,Adriana Ortiz Rodríguez
+143,Compras a cuotas desde la app,normal,,,Corficolombiana,Valentina Martínez Mejía
+144,Biblioteca de videos cortos sobre productos,normal,,,Banco de Occidente,Hernán Ortiz Martínez
+145,Solicitud de extractos históricos,inconsistente,,El antes y después muestra que la propuesta empeora el tiempo.,Banco Popular,Lorena Salazar López
+146,Cancelar débitos automáticos desde la app,similar,G17,Casi igual a las otras ideas del grupo G17,Banco de Bogotá,Ricardo Gómez Vargas
+147,Pagos PSE sin redirecciones confusas,normal,,,Otra,Andrés Restrepo Martínez
+148,App que lee las emociones del cliente,ambiciosa,,Alcance o meta poco realista; promete: cero clientes molestos,Grupo Aval (holding),Paola Sánchez Cárdenas
+149,Asistente virtual con IA en la app,similar,G01,Casi igual a las otras ideas del grupo G01,Banco de Occidente,Carolina Ospina Salazar
+150,Pensión adicional garantizada para todos,ambiciosa,,Alcance o meta poco realista; promete: ningún afiliado se trasladaría,Banco de Bogotá,Paola García Restrepo
+151,Asistente de voz en todos los electrodomésticos,ambiciosa,,Alcance o meta poco realista; promete: uso diario del banco en cada hogar,Banco de Bogotá,Julián Suárez Vargas
+152,Automatizar la validación de pagarés,inconsistente,,"Marca menos de 1.000 casos al mes, pero la cifra dice 80.000 casos al mes.",Grupo Aval (holding),Paola Gómez Suárez
+153,Retener a quien pide certificado de deuda hipotecaria,similar,G22,Casi igual a las otras ideas del grupo G22,Banco de Occidente,Lorena Castro Pérez
+154,Seguimiento del crédito de vivienda paso a paso,normal,,,Porvenir,Luisa Castro Sánchez
+155,Crédito de vivienda en diez minutos,ambiciosa,,Alcance o meta poco realista; promete: seríamos el primer banco hipotecario del país,Banco Popular,Felipe García Rodríguez
+156,Gestor de quejas para redes sociales,normal,,,Grupo Aval (holding),Laura Pérez Quintero
+157,Seguimiento de envío de tarjetas,normal,,,Banco Popular,Julián Pérez Salazar
+158,Seguimiento de devolución de dinero en reclamos,normal,,,Banco AV Villas,Marcela Ramírez López
+159,Drones para entregar tarjetas y efectivo,ambiciosa,,Alcance o meta poco realista; promete: entregas en minutos,Banco de Occidente,Ana Vargas Quintero
+160,Pagos periódicos automáticos a terceros,similar,G25,Casi igual a las otras ideas del grupo G25,Banco Popular,Óscar Díaz Ramírez
+161,Tarjetas con tasa cero para siempre,ambiciosa,,Alcance o meta poco realista; promete: ningún cliente volvería a cancelar su tarjeta,Porvenir,Andrés Ortiz Restrepo
+162,Firma digital para abrir cuentas de empresa,normal,,,Banco de Bogotá,Andrés Gómez Salazar
+163,Respuesta en primer contacto para reclamos simples,normal,,,Banco de Bogotá,David Suárez Salazar
+164,Actualización de datos con fuentes oficiales,normal,,,Grupo Aval (holding),Felipe Quintero Moreno
+165,Ahorro voluntario para pensión de personas,inconsistente,,"La idea es para personas, pero el segmento marcado es Pymes.",Banco de Bogotá,Mauricio Rodríguez Cárdenas
+166,Afiliación digital a pensión voluntaria,normal,,,Banco de Bogotá,Daniela López Cárdenas
+167,Cero requisitos para todos los productos,ambiciosa,,Alcance o meta poco realista; promete: vinculaciones diez veces mayores,Banco de Occidente,Esteban Hernández Vargas
+168,Oferta conjunta entre entidades,inconsistente,,"Dice involucrar a más de una entidad, pero solo lista la propia.",Banco Popular,Ricardo Rodríguez Ortiz
+169,Usar las redes sociales de todos los clientes,ambiciosa,,Alcance o meta poco realista; promete: ventas cruzadas cinco veces mayores,Banco de Bogotá,Santiago Mejía Ospina
+170,Automatizar la atención de embargos,normal,,,Porvenir,Paola Cárdenas Jiménez
+171,Reserva de turno en oficina vía WhatsApp,similar,G07,Casi igual a las otras ideas del grupo G07,Banco AV Villas,Valentina García Hernández
+172,App en 50 idiomas en un mes,ambiciosa,,Alcance o meta poco realista; promete: inclusión total,Banco AV Villas,Juliana Pérez Ramírez
+173,Unificar la clave de todos los canales,normal,,,Banco de Occidente,Óscar López Restrepo
+174,Reemplazo de tarjeta sin ir a oficina,normal,,,Banco AV Villas,Andrés Salazar Ramírez
+175,Panel de gastos por categoría,normal,,,Banco AV Villas,Diana Ospina Cárdenas
+176,Retirar todos los cajeros y usar solo QR,ambiciosa,,Alcance o meta poco realista; promete: ahorro total del costo de cajeros,Banco AV Villas,Óscar Suárez Mejía
+177,Escalamiento automático de reclamos vencidos,normal,,,Corficolombiana,Esteban Rodríguez Rojas
+178,Mensajes previos al vencimiento de la cuota,similar,G18,Casi igual a las otras ideas del grupo G18,Banco Popular,Andrés Díaz Jiménez
+179,Cambio del reglamento de la tarjeta,inconsistente,,"El texto dice que requiere aprobación regulatoria, pero marca que no requiere cambio regulatorio.",Porvenir,Camilo López Pérez
+180,Formación de asesores en productos de inversión,normal,,,Banco de Bogotá,Ricardo Gómez Díaz
+181,Crédito de libranza 100 % digital,normal,,,Banco de Bogotá,Mónica Rodríguez Suárez
+182,Desinscribir pagos automáticos,similar,G17,Casi igual a las otras ideas del grupo G17,Grupo Aval (holding),Catalina Díaz Rojas
+183,Corresponsales con pago de servicios ampliado,normal,,,Banco Popular,Lorena Mejía Ortiz
+184,Kioscos de autoservicio en oficinas,normal,,,Banco de Bogotá,David Ospina Pérez
+185,Rediseñar todos los productos en tres meses,ambiciosa,,Alcance o meta poco realista; promete: satisfacción total con los productos,Banco de Bogotá,Ana López Restrepo
+186,Inscripción inmediata de cuentas destino,normal,,,Banco de Bogotá,Juan Quintero Vargas
+187,Firma de pagarés en la app,normal,,,Banco de Occidente,Mauricio Rojas Sánchez
+188,Retención de cesantías con educación financiera,normal,,,Porvenir,Ricardo García Jiménez
+189,Préstamo pequeño para fin de mes,similar,G04,Casi igual a las otras ideas del grupo G04,Banco Popular,Valentina Díaz Restrepo
+190,Prevención de cancelación de cuentas de nómina,inconsistente,,"El texto habla de prevención antes de cancelar, pero el momento marcado es después de cancelar.",Grupo Aval (holding),Mónica Gómez Sánchez
+191,Campaña contra la suplantación por llamadas,normal,,,Banco AV Villas,Andrés Jiménez Rodríguez
+192,Confirmación de transacciones por WhatsApp,normal,,,Banco de Bogotá,Paola Hernández Cárdenas
+193,Comparador de productos en la web,normal,,,Banco AV Villas,Juan García Torres
+194,Inteligencia artificial que reemplace todos los asesores,ambiciosa,,Alcance o meta poco realista; promete: eliminaría todas las llamadas y quejas por atención,Banco de Occidente,Mónica Ortiz Quintero
+195,Ingresos alternativos para aprobar tarjetas,similar,G10,Casi igual a las otras ideas del grupo G10,Corficolombiana,Natalia Ospina Ramírez
+196,Gestión de domiciliaciones en línea,similar,G17,Casi igual a las otras ideas del grupo G17,Banco Popular,Diana Moreno López
+197,Atención prioritaria para personas con discapacidad,normal,,,Grupo Aval (holding),Juan Castro Vargas
+198,Autoservicio de certificados sin asesor,inconsistente,,"Es autoservicio sin asesor, pero marca como ganancia la atención personalizada.",Banco de Occidente,Diana López Moreno
+199,Programa de referidos con beneficio para ambos,normal,,,Otra,Julián Díaz Jiménez
+200,Extracto en video para inversiones,normal,,,Porvenir,David Pérez Rojas
+201,Portal de proveedores con autogestión,normal,,,Banco Popular,Paola Restrepo López
+202,Formulario único de actualización de datos,normal,,,Banco AV Villas,Hernán Quintero Ortiz
+203,Pago con código QR en comercios,normal,,,Banco de Occidente,Camilo Quintero López
+204,Mapa de cajeros con efectivo disponible,normal,,,Porvenir,Luisa Gómez Pérez
+205,Nueva función de pagos programados en la app,inconsistente,,"Es un desarrollo de la app, pero el mecanismo marcado es Capacitación.",Banco de Bogotá,Paola Vargas Sánchez
+206,Aviso de abono de nómina,normal,,,Banco AV Villas,Valentina Moreno Quintero
+207,Simulador de crédito con tasa personalizada,normal,,,Banco de Bogotá,David Vargas Quintero
+208,Retención con oferta en la llamada de cancelación,normal,,,Banco de Bogotá,Carlos Díaz Cárdenas
+209,Matrícula financiada sin papeleo,similar,G19,Casi igual a las otras ideas del grupo G19,Banco Popular,Ana López Suárez
+210,Protocolo para devoluciones de dinero a herederos,normal,,,Banco Popular,Catalina Gómez Restrepo
+211,Bono de permanencia para nómina,normal,,,Banco de Occidente,Esteban Díaz Vargas
+212,Seguro gratis de todo para todos,ambiciosa,,Alcance o meta poco realista; promete: fidelidad total de los clientes,Porvenir,Paola Ortiz Sánchez
+213,Crédito para trabajadores informales,similar,G10,Casi igual a las otras ideas del grupo G10,Banco de Bogotá,Marcela Salazar Cárdenas
+214,Atención por videollamada en zonas rurales,normal,,,Banco AV Villas,Alejandro Jiménez López
+215,Piloto de atención en oficinas móviles,inconsistente,,"El texto describe un piloto de 18 meses, pero marca resultados en menos de 3 meses.",Banco Popular,Felipe Torres Moreno
+216,Lectura automática de cheques en oficina,normal,,,Banco Popular,Juan Torres Mejía
+217,Portabilidad de nómina digital,similar,G09,Casi igual a las otras ideas del grupo G09,Banco AV Villas,Sebastián Ortiz Hernández
+218,Recaudo empresarial con conciliación automática,normal,,,Otra,Mauricio Ortiz Castro
+219,Reverso automático de cobros duplicados,normal,,,Corficolombiana,Felipe Ospina Martínez
+220,Tasa preferencial para renovar CDT,normal,,,Grupo Aval (holding),Óscar Pérez Castro
+221,Biblioteca de respuestas para asesores de oficina,normal,,,Corficolombiana,Juan Torres Suárez
+222,Ofertas personalizadas según el momento de vida,normal,,,Banco AV Villas,David Quintero Salazar
+223,Llamada de bienvenida a clientes empresariales,normal,,,Porvenir,Carolina Ramírez Hernández
+224,Predicción perfecta de clientes que se van,ambiciosa,,Alcance o meta poco realista; promete: retendríamos a todos los clientes,Porvenir,Andrés Rojas Gómez
+225,Clasificación automática de correos empresariales,similar,G21,Casi igual a las otras ideas del grupo G21,Banco Popular,Marcela Suárez Ospina
+226,Lectura de código de barras para pagos,similar,G02,Casi igual a las otras ideas del grupo G02,Corficolombiana,Valentina Sánchez Ramírez
+227,Criptomonedas para todos el próximo mes,ambiciosa,,Alcance o meta poco realista; promete: atraería a todos los inversionistas jóvenes,Banco de Bogotá,David Hernández Ortiz
+228,Superapp que reemplace todas las apps del país,ambiciosa,,Alcance o meta poco realista; promete: todos los colombianos la usarían a diario,Banco de Bogotá,Santiago Jiménez Rojas
+229,Anticipo de salario desde la app,similar,G04,Casi igual a las otras ideas del grupo G04,Banco AV Villas,Laura Quintero Restrepo
+230,Alertas de cobros recurrentes desconocidos,inconsistente,,"Dice que el problema ocurre todos los días, pero la cifra de respaldo es de 2 casos al año.",Banco de Bogotá,Paola Hernández Jiménez
+231,Tarjeta de crédito para independientes,similar,G10,Casi igual a las otras ideas del grupo G10,Grupo Aval (holding),Diana Quintero Torres
+232,Crédito aprobado en un segundo para todos,ambiciosa,,Alcance o meta poco realista; promete: triplicaría la colocación de crédito,Banco Popular,Mauricio Restrepo Rojas
+233,Notificación push de pagos recibidos,inconsistente,,"El texto describe una función de la app, pero el canal marcado es Oficina.",Banco AV Villas,Marcela Quintero Vargas
+234,Oferta de regreso a clientes que cancelaron la tarjeta,normal,,,Banco de Bogotá,Daniela Díaz Gómez
+235,Gestión de disputas de compras internacionales,normal,,,Porvenir,Sebastián Hernández Sánchez
+236,Retiro sin tarjeta con código,normal,,,Banco de Bogotá,Esteban Jiménez Vargas
+237,Kit de bienvenida digital para pymes,similar,G20,Casi igual a las otras ideas del grupo G20,Banco AV Villas,Juliana Martínez Mejía
+238,Cero llamadas al contact center en tres meses,ambiciosa,,Alcance o meta poco realista; promete: ahorro del 100 % del contact center,Banco Popular,Catalina Pérez García
+239,Nuevo sistema de originación de crédito,inconsistente,,"Marca menos de 3 meses con cambio regulatorio, varios sistemas y más de 3 áreas.",Otra,Mónica Rojas Rodríguez
+240,Cartas de saldo para auditorías automáticas,normal,,,Banco de Occidente,Carlos Vargas Cárdenas
+241,Alerta de fuga en créditos hipotecarios,similar,G22,Casi igual a las otras ideas del grupo G22,Banco Popular,Camilo Ramírez Rodríguez
+242,Cobranza preventiva con mensajes amables,normal,,,Otra,Paola Quintero Díaz
+243,Mesa de ayuda digital para adultos mayores,normal,,,Banco de Occidente,Catalina Pérez Mejía
+244,Avatares de IA de cada asesor,ambiciosa,,Alcance o meta poco realista; promete: capacidad de atención infinita,Grupo Aval (holding),Sebastián García García
+245,Comprobante de transferencia con código de verificación,normal,,,Banco de Bogotá,Sebastián Torres Ramírez
+246,Disminuir reclamos por débitos no autorizados,inconsistente,,"Marca evidencia con fuente, pero el texto de la cifra dice que no la conoce.",Banco AV Villas,Paola Torres Jiménez
+247,Mantenimiento predictivo de cajeros,normal,,,Corficolombiana,Mauricio Díaz Gómez
+248,Calculadora de pensión personalizada,similar,G16,Casi igual a las otras ideas del grupo G16,Banco de Bogotá,Mauricio Rojas López
+249,Número directo para casos de robo,similar,G05,Casi igual a las otras ideas del grupo G05,Banco de Bogotá,Daniela Vargas Ospina
+250,Programa de reconocimiento para clientes antiguos,normal,,,Banco de Bogotá,Ricardo Torres Martínez
+251,Proyección del crédito de vivienda,normal,,,Banco de Occidente,Juan Hernández López
+252,Respuesta en línea a solicitudes de cupo,inconsistente,,"Marca impacto bajo, pero la cifra dice que reduciría el 60 % de las quejas del área.",Banco AV Villas,Natalia Gómez Salazar
+253,Redención de puntos digital,similar,G23,Casi igual a las otras ideas del grupo G23,Banco de Bogotá,Juliana Suárez Hernández
+254,Alertas de fraude con confirmación en un toque,normal,,,Banco Popular,Ana Castro Quintero
+255,Un año gratis a quien quiera cancelar,ambiciosa,,Alcance o meta poco realista; promete: retención del 100 %,Porvenir,Santiago Salazar Vargas
+256,Traslado de nómina en línea,similar,G09,Casi igual a las otras ideas del grupo G09,Banco de Bogotá,Ricardo Jiménez Ospina
+257,Asesoría tributaria para grandes empresas,inconsistente,,"La idea es para grandes empresas, pero el segmento marcado es Personas.",Banco de Bogotá,Catalina Pérez Martínez
+258,Validación de identidad sin fotocopia de cédula,normal,,,Banco Popular,Alejandro Ortiz Pérez
+259,Remesas internacionales en la app,normal,,,Banco de Bogotá,Camilo Pérez Mejía
+260,Consolidar comunicaciones al cliente,normal,,,Banco de Bogotá,Óscar Ramírez Gómez
+261,Conectar la app con todos los bancos del mundo,ambiciosa,,Alcance o meta poco realista; promete: todos los clientes concentrarían su dinero con nosotros,Grupo Aval (holding),Juliana Rojas Torres
+262,Recordatorio de SOAT para clientes con crédito de vehículo,similar,G08,Casi igual a las otras ideas del grupo G08,Banco de Occidente,Luisa Rodríguez Quintero
+263,Pago de facturas con foto,similar,G02,Casi igual a las otras ideas del grupo G02,Porvenir,Camilo Ortiz Ramírez
+264,Reducir a la mitad el gasto operativo con IA,ambiciosa,,Alcance o meta poco realista; promete: ahorro del 50 % del gasto operativo,Banco de Bogotá,Natalia Torres Pérez
+265,Robots para conciliaciones de cuentas,normal,,,Banco de Occidente,Mauricio Salazar Sánchez
+266,Enrutamiento inteligente del buzón empresarial,similar,G21,Casi igual a las otras ideas del grupo G21,Otra,Hernán Sánchez Ortiz
+267,Recordatorio de pago por WhatsApp,similar,G18,Casi igual a las otras ideas del grupo G18,Grupo Aval (holding),Sebastián Ospina Quintero
+268,Aviso de cupo disponible después del pago,similar,G15,Casi igual a las otras ideas del grupo G15,Otra,Santiago Ospina Salazar
+269,Acompañamiento a pymes recién vinculadas,similar,G20,Casi igual a las otras ideas del grupo G20,Banco de Bogotá,Julián Gómez Gómez
+270,Crédito de carro sin ir al banco,similar,G11,Casi igual a las otras ideas del grupo G11,Otra,Carolina Gómez Moreno
+271,Escanear facturas para pagarlas,similar,G02,Casi igual a las otras ideas del grupo G02,Banco de Occidente,Adriana Vargas Hernández
+272,Canje de puntos en la app,similar,G23,Casi igual a las otras ideas del grupo G23,Banco AV Villas,Santiago Pérez García
+273,Contact center con hologramas,ambiciosa,,Alcance o meta poco realista; promete: mejoraría el nps en 80 puntos,Banco Popular,Natalia Castro Moreno
+274,Banco 100 % digital sin oficinas en seis meses,ambiciosa,,Alcance o meta poco realista; promete: ahorraría el 100 % del costo de oficinas,Otra,Diana Vargas Gómez
+275,Solicitud de crédito empresarial en línea,normal,,,Banco de Bogotá,Adriana Jiménez Torres
+276,Billetera digital del Grupo,inconsistente,,"Marca que es algo nuevo, pero también que ya existe en otros bancos y que hay una iniciativa similar en el Grupo.",Otra,Laura Rodríguez Hernández
+277,Asistente de voz para consultas simples en la línea,normal,,,Banco de Occidente,Felipe Jiménez Moreno
+278,Pagos de crédito por WhatsApp,normal,,,Banco de Bogotá,Mauricio Moreno Quintero
+279,Validación biométrica para desbloqueo de clave,normal,,,Otra,Andrés Sánchez Torres
+280,Agendamiento de visitas por chat,similar,G07,Casi igual a las otras ideas del grupo G07,Corficolombiana,Juan Rojas Hernández
+281,Devolución inmediata en retiros fallidos,similar,G14,Casi igual a las otras ideas del grupo G14,Banco de Occidente,Paola Suárez Restrepo
+282,Acabar con el fraude usando IA en tiempo real,ambiciosa,,Alcance o meta poco realista; promete: fraude cero,Banco AV Villas,Daniela Cárdenas Torres
+283,Botón de ayuda contextual en la app,normal,,,Banco Popular,Mónica Salazar Gómez
+284,Detección de quejas repetidas,normal,,,Banco Popular,Mónica Moreno Díaz
+285,Operación tercerizada de la línea nocturna,inconsistente,,"El texto dice que contrata un proveedor externo, pero marca que no depende de un tercero.",Porvenir,Ricardo Restrepo Vargas
+286,Cambio de cuenta de nómina sin trámites,similar,G09,Casi igual a las otras ideas del grupo G09,Banco Popular,Esteban Martínez Martínez
+287,Campaña sobre seguridad digital,inconsistente,,"Una campaña de comunicación marcada con varios sistemas, dependencia de un tercero y más de 12 meses.",Banco de Occidente,Adriana Jiménez Mejía
+288,Comprar una fintech por cada segmento,ambiciosa,,Alcance o meta poco realista; promete: recuperaríamos a todos los clientes perdidos,Banco de Bogotá,Laura Ospina Jiménez
+289,Historial de interacciones para el asesor,normal,,,Banco de Bogotá,Andrés Pérez Torres
+290,Citas en oficina por WhatsApp,similar,G07,Casi igual a las otras ideas del grupo G07,Banco de Occidente,Camilo Rojas Salazar
+291,Oficina en todos los municipios en un año,ambiciosa,,Alcance o meta poco realista; promete: bancarización total del país,Porvenir,Daniela Mejía Vargas
+292,Traslado de recursos entre entidades del Grupo,normal,,,Banco Popular,Adriana Torres Ospina
+293,Desembolso inmediato de crédito preaprobado,normal,,,Banco de Occidente,Luisa Quintero López
+294,Digitalización de radicación de PQR en oficina,normal,,,Banco de Bogotá,Laura Ortiz Restrepo
+295,Retención en la cancelación de cuentas,inconsistente,,"El texto es sobre la cancelación, pero el momento marcado de la queja es la vinculación.",Banco AV Villas,Juliana García Mejía
+296,Crédito automático con datos de todo el Estado,ambiciosa,,Alcance o meta poco realista; promete: colocación de crédito diez veces mayor,Banco AV Villas,Carolina Rodríguez Hernández
+297,Onboarding guiado para nuevos clientes,normal,,,Banco de Bogotá,Daniela Rodríguez Díaz
+298,Extractos solo digitales,normal,,,Banco de Occidente,Santiago Jiménez Pérez
+299,Simulador de pensión para afiliados,similar,G16,Casi igual a las otras ideas del grupo G16,Grupo Aval (holding),Laura Restrepo Salazar
+300,Alertas de consumo inusual,normal,,,Corficolombiana,Juliana Ortiz Rodríguez
