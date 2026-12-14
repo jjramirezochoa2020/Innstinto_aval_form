@@ -462,7 +462,7 @@ document.getElementById("send").addEventListener("click",async()=>{if(!last)retu
 
 async function copy(t){const m=document.getElementById("cpMsg");try{await navigator.clipboard.writeText(t);m.textContent="Copiado."}catch(e){m.textContent="No se pudo copiar: selecciona el texto y cópialo."}}
 document.getElementById("cpJ").addEventListener("click",()=>last&&copy(JSON.stringify(last,null,2)));
-document.getElementById("cpT").addEventListener("click",()=>{if(!last)return;const row={...last.perfil};for(const q of ALLQ){const x=last.respuestas[q.id];row[q.id]=Array.isArray(x)?x.map(p=>p&&typeof p==="object"?`${p.nombre} (${p.cargo})`:p).join("; "):(x??"")}
+document.getElementById("cpT").addEventListener("click",()=>{if(!last)return;const row={};for(const k in last.perfil)row["perfil_"+k]=last.perfil[k];for(const q of ALLQ){const x=last.respuestas[q.id];row[q.id]=Array.isArray(x)?x.map(p=>p&&typeof p==="object"?`${p.nombre} (${p.cargo})`:p).join("; "):(x??"")}
  const ks=Object.keys(row),cl=s=>String(s??"").replace(/[\t\n\r]+/g," ");copy(ks.join("\t")+"\n"+ks.map(k=>cl(row[k])).join("\t"))});
 const closeD=()=>{document.getElementById("dlg").hidden=true};
 document.getElementById("close").addEventListener("click",closeD);

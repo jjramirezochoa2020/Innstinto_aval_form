@@ -114,7 +114,8 @@ async function mapLimit(items, n, fn) {
   return out;
 }
 
-// Una fila por idea: id, fecha, objetivos, el perfil y cada respuesta (mismas columnas que "Copiar fila para Excel").
+// Una fila por idea: id, fecha, objetivos, el perfil (columnas perfil_*) y cada respuesta
+// (mismas columnas que "Copiar fila para Excel").
 export async function toXlsx(ideas) {
   const keys = (pick) => { const seen = new Set(); ideas.forEach(i => Object.keys(pick(i) || {}).forEach(k => seen.add(k))); return [...seen]; };
   const perfilKeys = keys(i => i.perfil);
@@ -131,7 +132,7 @@ export async function toXlsx(ideas) {
     { header: "recibida", key: "recibida", width: 20 },
     { header: "lote", key: "lote", width: 10 },
     { header: "objetivos", key: "objetivos", width: 22 },
-    ...perfilKeys.map(k => ({ header: k, key: "p_" + k, width: 16 })),
+    ...perfilKeys.map(k => ({ header: "perfil_" + k, key: "p_" + k, width: 16 })),
     ...respKeys.map(k => ({ header: k, key: "r_" + k, width: ["problema", "propuesta"].includes(k) ? 60 : 24 })),
   ];
   for (const i of ideas) {
