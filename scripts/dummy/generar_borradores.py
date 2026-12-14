@@ -483,6 +483,17 @@ NOMBRES = ["Ana", "Carlos", "Diana", "Andrés", "Laura", "Juan", "Paola", "Felip
 APELLIDOS = ["Gómez", "Rodríguez", "Martínez", "López", "García", "Hernández", "Pérez", "Sánchez", "Ramírez", "Torres", "Díaz", "Vargas", "Moreno", "Rojas", "Castro", "Ortiz", "Jiménez", "Suárez", "Mejía", "Cárdenas", "Restrepo", "Ospina", "Quintero", "Salazar"]
 AREA_POR_CANAL = {0: 0, 1: 2, 2: 2, 3: 1, 4: 1, 5: 3, 6: 4, 7: 3}
 HERRAMIENTAS = ["App del banco", "Banca web", "Plataforma de notificaciones", "CRM de servicio", "Sistema de gestión de PQR", "Plataforma de firma electrónica", "Motor de reglas de crédito", "Plataforma de chat y WhatsApp", "Core bancario", "Robots de automatización de procesos"]
+CARGOS = {
+    "Oficinas": ["Asesor comercial", "Director de oficina", "Gerente de oficina", "Cajero principal"],
+    "Contact center": ["Asesor de servicio", "Supervisor de contact center", "Coordinador de calidad", "Analista de experiencia del cliente"],
+    "Canales digitales": ["Product owner", "Diseñador de experiencia", "Analista de canales digitales", "Gerente de canales digitales"],
+    "Operaciones": ["Analista de operaciones", "Coordinador de back office", "Jefe de procesos", "Especialista en automatización"],
+    "Producto y mercadeo": ["Gerente de producto", "Analista de mercadeo", "Especialista en fidelización", "Director de segmento"],
+    "Tecnología": ["Arquitecto de soluciones", "Ingeniero de desarrollo", "Líder técnico", "Analista de datos"],
+    "Otra": ["Analista de riesgos", "Abogado", "Analista financiero", "Profesional de talento humano"],
+}
+TODOS_CARGOS = [c for cs in CARGOS.values() for c in cs]
+REC = ["No aplica", "Única vez", "Mensual", "Trimestral", "Semestral", "Anual"]
 FUENTES = ["el reporte de PQR del último trimestre", "el tablero del contact center", "la analítica de la app", "el informe de gestión del área", "la encuesta de satisfacción de 2026", "el sistema de gestión de casos"]
 
 
@@ -541,6 +552,7 @@ def borrador(i, s):
             v.update(g_tipo=G_TIPO[vals[0]], g_proc=vals[1], g_vol=w(G_VOL, [15, 30, 30, 15, 10]), g_rec=G_REC[vals[2]])
         v.update(evidencia(obj, imp))
     mec = s["mec"]
+    montos(v, s, area)
     v["mecanismo"] = MEC[mec]
     v["herramienta"] = w(SN, [55, 30, 15])
     if v["herramienta"] == "Sí":
@@ -569,6 +581,31 @@ def borrador(i, s):
     return v
 
 
+def millones(lo, hi):
+    """Monto en pesos, redondeado a un número «de presupuesto» (millones)."""
+    m = random.uniform(lo, hi)
+    paso = 1 if m < 20 else 5 if m < 200 else 50 if m < 2000 else 500
+    return int(round(m / paso) * paso) * 1_000_000
+
+
+def montos(v, s, area):
+    """Participantes, presupuesto y ahorro (preguntas agregadas al formulario)."""
+    n = w([1, 2, 3, 4, 5], [35, 30, 20, 10, 5])
+    v["n_part"] = str(n)
+    gente = [{"nombre": v["nombre"], "cargo": random.choice(CARGOS[area])}]
+    while len(gente) < n:
+        gente.append({"nombre": f"{random.choice(NOMBRES)} {random.choice(APELLIDOS)} {random.choice(APELLIDOS)}", "cargo": random.choice(TODOS_CARGOS)})
+    v["participantes"] = gente
+    rango = {0: (50, 1500), 1: (10, 300), 2: (20, 200), 3: (10, 150)}[s["mec"]]
+    v["presupuesto"] = millones(*rango) if random.random() < 0.55 else ""
+    if random.random() < (0.75 if "g" in s["objs"] else 0.2):
+        v["ahorro_rec"] = w(REC[1:], [10, 45, 10, 10, 25])
+        tope = {"Única vez": 400, "Mensual": 80, "Trimestral": 200, "Semestral": 300, "Anual": 900}[v["ahorro_rec"]]
+        v["ahorro"] = millones(tope / 40, tope)
+    else:
+        v["ahorro"], v["ahorro_rec"] = "", w(["No aplica", ""], [50, 50])
+
+
 def ambiciosa(v, s, principal):
     """Impacto alto en todo, la cifra grandiosa como evidencia sin fuente y un plan optimista."""
     for obj in v["objetivos"]:
@@ -588,6 +625,9 @@ def ambiciosa(v, s, principal):
     v["tercero"] = w(SN, [40, 30, 30])
     v["inn_mercado"] = w(["Sí, en otros bancos", "Sí, en otras industrias", "No que yo sepa"], [10, 25, 65])
     v["inn_tipo"] = "Algo nuevo"
+    # Montos irreales: presupuesto ínfimo para el alcance, astronómico o ausente; ahorro desmedido.
+    v["presupuesto"] = w([millones(5, 30), millones(50_000, 500_000), ""], [40, 30, 30])
+    v["ahorro"], v["ahorro_rec"] = millones(10_000, 200_000), w(["Mensual", "Anual"], [60, 40])
 
 
 def limpiar(v):

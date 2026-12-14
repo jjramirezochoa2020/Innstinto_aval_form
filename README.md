@@ -79,6 +79,10 @@ ADMIN_TOKEN=<clave> node scripts/dummy/cargar.mjs https://TU-PROYECTO.vercel.app
 ADMIN_TOKEN=<clave> node scripts/dummy/cargar.mjs https://TU-PROYECTO.vercel.app --borrar
 ```
 
+`TU-PROYECTO` es un ejemplo: usa el dominio de tu proyecto (Vercel → Overview → Domains). Antes de enviar la clave, el script comprueba sin ella que esa URL responda como esta API; si no, se detiene.
+
+Cada idea trae también participantes, presupuesto y ahorro. Las ambiciosas tienen montos irreales (presupuestos ínfimos o astronómicos, ahorros desmedidos) y dos inconsistentes suman contradicciones con esos montos.
+
 Solo las solicitudes con `ADMIN_TOKEN` pueden marcar una idea con lote, así que el formulario público no puede crear ideas dummy. El Excel de un solo lote: `GET /api/ideas?formato=xlsx&lote=dummy`.
 
 Para regenerar los datos: `python3 scripts/dummy/generar_borradores.py` (semillas escritas a mano en ese archivo y en `semillas_extra.py`; el resto al azar con semilla fija) y luego `sh scripts/dummy/armar_ideas.sh`, que pasa cada borrador por el formulario real en Chrome sin interfaz para obtener el mismo JSON que este envía.

@@ -658,8 +658,8 @@ def cargar(S, SIM, A, I):
     I("Campaña sobre seguridad digital",
       "Los clientes caen en estafas por mensajes falsos.",
       "Campaña de comunicación con consejos de seguridad en redes y correos.",
-      6, 0, 3, "Una campaña de comunicación marcada con varios sistemas, dependencia de un tercero y más de 12 meses.",
-      {"sistemas": "Varios", "tercero": "Sí", "tiempo": "Más de 12 meses", "areas": "Más de 3"}, q=(6, 1, 0))
+      6, 0, 3, "Una campaña de comunicación marcada con varios sistemas, dependencia de un tercero y más de 12 meses; además declara un ahorro mensual de 500 millones sin objetivo de gastos.",
+      {"sistemas": "Varios", "tercero": "Sí", "tiempo": "Más de 12 meses", "areas": "Más de 3", "ahorro": 500_000_000, "ahorro_rec": "Mensual"}, q=(6, 1, 0))
     I("Nuevo sistema de originación de crédito",
       "La originación de crédito usa tres sistemas distintos y requiere ajustes normativos.",
       "Construir un nuevo sistema de originación que reemplace los tres actuales, con los ajustes normativos necesarios.",
@@ -718,8 +718,8 @@ def cargar(S, SIM, A, I):
     I("Ajustar el texto del SMS de compras",
       "El SMS de confirmación de compras es confuso y genera llamadas.",
       "Reescribir el texto del SMS para que sea claro.",
-      6, 0, 3, "Un cambio de texto de un SMS marcado con más de 12 meses de implementación.",
-      {"tiempo": "Más de 12 meses", "sistemas": "Ninguno"}, q=(3, 1, 3))
+      6, 0, 3, "Un cambio de texto de un SMS marcado con más de 12 meses de implementación y un presupuesto de 2.500 millones.",
+      {"tiempo": "Más de 12 meses", "sistemas": "Ninguno", "presupuesto": 2_500_000_000}, q=(3, 1, 3))
     I("Retención en la cancelación de cuentas",
       "Los clientes que cancelan su cuenta en la oficina se van sin ninguna oferta.",
       "Presentar una oferta de retención en el momento en que el cliente pide cancelar.",
