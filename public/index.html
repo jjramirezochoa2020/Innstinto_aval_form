@@ -95,13 +95,32 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:18px}
 .tag{font-size:13px;color:var(--mute)}
 .badge{font-size:12px;font-weight:600;border:1px solid var(--navy);color:var(--navy);border-radius:999px;padding:2px 10px}
 .q{display:grid;gap:8px}
-.q>label,.q>.lab{font-weight:600}
+.qh{display:flex;align-items:flex-start;gap:6px}
+.qh>label,.qh>.lab{font-weight:600}
+.info{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin:-4px 0 -4px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--navy);cursor:pointer}
+.info svg{width:22px;height:22px}
+.info:hover{background:var(--gray)}
+.sec>header .info{margin:0}
+#ayuda{border:0;border-top:6px solid var(--orange);border-radius:8px;padding:clamp(18px,3vw,28px);max-width:min(560px,calc(100vw - 32px));width:100%;color:var(--ink);background:var(--bg)}
+#ayuda::backdrop{background:rgba(11,31,58,.6)}
+#ayuda h2{font-size:clamp(20px,2.4vw,24px);margin:0 0 14px;padding-right:8px}
+#ayuda h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin:16px 0 4px}
+#ayuda p{margin:0}
+#ayuda .ej{background:var(--soft);border-radius:6px;padding:10px 14px}
+#ayuda .btn{margin-top:20px}
 .q .n,[data-objq] .n{color:var(--orange);font-variant-numeric:tabular-nums}
 .q .req{color:var(--coral)}
 .help{font-size:14px;color:var(--mute);margin-top:-4px}
 input[type=text],select,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:11px 12px;background:var(--bg);min-height:46px}
 input[type=text]:focus,select:focus,textarea:focus{border-color:var(--navy)}
 textarea{min-height:96px;resize:vertical}
+.money{position:relative}.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.money input{padding-left:26px!important;font-variant-numeric:tabular-nums}
+.people{display:grid;gap:10px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;background:var(--soft);border-radius:6px;padding:12px 14px}
+.pp .kick{grid-column:1/-1;color:var(--orange)}
+.pp label{display:grid;gap:4px;font-size:14px;font-weight:600}
+@media(max-width:600px){.pp{grid-template-columns:minmax(0,1fr)}}
 .cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:-4px}.cnt.over{color:var(--coral)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{position:relative;cursor:pointer}
@@ -132,7 +151,7 @@ textarea{min-height:96px;resize:vertical}
 .obj:hover{border-color:var(--navy)}
 .obj:has(input:checked){border-color:var(--navy);background:var(--gray)}
 </style>
-<section class="sec" id="sec-obj"><header data-objq><h2><span class="n"></span>¿Qué objetivos ataca tu idea? <span class="req">*</span></h2><span class="tag">Marca uno o varios. Por cada objetivo se abre su bloque de preguntas.</span></header>
+<section class="sec" id="sec-obj"><header data-objq><h2><span class="n"></span>¿Qué objetivos ataca tu idea? <span class="req">*</span></h2><button type="button" class="info" data-help="objetivos" data-label="¿Qué objetivos ataca tu idea?" aria-label="Qué significa: ¿Qué objetivos ataca tu idea?" aria-haspopup="dialog"></button><span class="tag">Marca uno o varios. Por cada objetivo se abre su bloque de preguntas.</span></header>
   <div class="objs" id="objs" role="group" aria-label="Objetivos"></div>
   <fieldset id="g-obj"></fieldset>
 </section>
@@ -144,7 +163,7 @@ textarea{min-height:96px;resize:vertical}
 </style>
 <div id="blocks" style="display:grid;gap:22px"></div>
 
-<section class="sec" id="sec-fact"><header><h2>Cómo se haría</h2><span class="tag">Complejidad y tiempo. No te pedimos el costo: lo estiman Finanzas y Tecnología más adelante.</span></header><fieldset id="g-fact"></fieldset></section>
+<section class="sec" id="sec-fact"><header><h2>Cómo se haría</h2><span class="tag">Complejidad, tiempo y montos. El presupuesto y el ahorro son opcionales: si no los conoces con certeza, déjalos vacíos.</span></header><fieldset id="g-fact"></fieldset></section>
 
 <section class="sec" id="sec-opc"><header><h2>Secciones opcionales</h2><span class="badge">A validar con Grupo Aval</span></header>
   <fieldset id="g-opc"></fieldset>
@@ -177,6 +196,13 @@ textarea{min-height:96px;resize:vertical}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
 .kv div{background:var(--soft);border-radius:6px;padding:8px 12px;font-size:14px}.kv b{display:block;font-size:13px;color:var(--mute);font-weight:500}
 </style>
+<dialog id="ayuda" aria-labelledby="ayT">
+  <h2 id="ayT"></h2>
+  <h3>Qué significa</h3><p id="ayQ"></p>
+  <h3>Cómo responder</h3><p id="ayR"></p>
+  <h3>Ejemplo</h3><p class="ej" id="ayE"></p>
+  <button class="btn" type="button" id="ayC">Entendido</button>
+</dialog>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
   <h2 id="dlgT">Idea lista para enviar</h2>
   <p style="margin:0">Así recibe el modelo tu idea: un perfil con la misma estructura para todas las ideas, más el detalle de cada objetivo que marcaste.</p>
@@ -221,7 +247,9 @@ OBJ.forEach(o=>{o.q.push(
  {id:o.k+"_evt",t:"text",l:"Escribe la cifra y de dónde sale",m:200,r:1,sub:1,show:v=>String(v[o.k+"_ev"]||"").startsWith("Sí")})});
 
 const G={
- quien:[{id:"nombre",t:"text",l:"Nombre completo",m:80,r:1},{id:"entidad",t:"select",l:"Entidad",o:ENT,r:1},{id:"area",t:"select",l:"Área",o:AREAS,r:1}],
+ quien:[{id:"nombre",t:"text",l:"Nombre completo",m:80,r:1},{id:"entidad",t:"select",l:"Entidad",o:ENT,r:1},{id:"area",t:"select",l:"Área",o:AREAS,r:1},
+  {id:"n_part",t:"select",l:"¿Cuántas personas participaron en la idea?",h:"Cuéntate a ti. Al elegir el número aparecen los campos de cada participante.",o:["1","2","3","4","5","6","7","8","9","10"],r:1},
+  {id:"participantes",t:"people",l:"Nombre y cargo de cada participante",r:1,sub:1,show:v=>!!v.n_part}],
  idea:[{id:"titulo",t:"text",l:"Título de la idea",h:"Máximo 10 palabras.",m:80,r:1},
   {id:"problema",t:"area",l:"¿Qué problema vive hoy el cliente?",m:400,r:1},
   {id:"propuesta",t:"area",l:"¿Qué propones?",m:600,r:1},
@@ -237,7 +265,10 @@ const G={
   {id:"tiempo",t:"radio",l:"¿En cuánto tiempo se verían resultados?",o:["Menos de 3 meses","3–6 meses","6–12 meses","Más de 12 meses","No sé"],r:1},
   {id:"regulatorio",t:"radio",l:"¿Requiere un cambio regulatorio o normativo?",o:SN,r:1},
   {id:"similar",t:"radio",l:"¿Conoces una iniciativa similar en curso en el Grupo?",o:SN,r:1},
-  {id:"lider",t:"select",l:"¿Qué área podría liderarla?",h:"Opcional.",o:[...AREAS,"No sé"]}],
+  {id:"lider",t:"select",l:"¿Qué área podría liderarla?",h:"Opcional.",o:[...AREAS,"No sé"]},
+  {id:"presupuesto",t:"money",l:"Presupuesto requerido para implementarla",h:"Opcional, en pesos colombianos. Si no conoces el monto con certeza, déjalo vacío."},
+  {id:"ahorro",t:"money",l:"Ahorro propuesto",h:"Opcional, en pesos colombianos. Solo si la iniciativa genera ahorro."},
+  {id:"ahorro_rec",t:"radio",l:"¿Cada cuánto se obtiene ese ahorro?",h:"Si escribiste un monto de ahorro, elige su recurrencia.",o:["No aplica","Única vez","Mensual","Trimestral","Semestral","Anual"]}],
  opc:[{id:"inn_mercado",t:"radio",l:"Innovación · ¿Existe algo similar en el mercado?",o:["Sí, en otros bancos","Sí, en otras industrias","No que yo sepa"]},
   {id:"inn_tipo",t:"radio",l:"Innovación · ¿Qué tipo de innovación es?",o:["Mejora de algo que ya tenemos","Adaptación de algo que existe afuera","Algo nuevo"]},
   {id:"col_multi",t:"radio",l:"Colaboración · ¿Involucra a más de una entidad del Grupo?",o:["Sí","No"]},
@@ -245,16 +276,21 @@ const G={
 };
 
 const ALLQ=[];const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const INFO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
+const infoBtn=(id,label)=>`<button type="button" class="info" data-help="${id}" data-label="${esc(label)}" aria-label="Qué significa: ${esc(label)}" aria-haspopup="dialog">${INFO_SVG}</button>`;
 function qHTML(q){ALLQ.push(q);
  const lab=`<span class="n"></span>${esc(q.l)}${q.r?' <span class="req" aria-label="obligatoria">*</span>':''}`;
  const help=q.h?`<div class="help">${esc(q.h)}</div>`:"";
  let ctl="";
  if(q.t==="text")ctl=`<input type="text" id="${q.id}" name="${q.id}" maxlength="${q.m||200}" autocomplete="off">`;
  else if(q.t==="area")ctl=`<textarea id="${q.id}" name="${q.id}" maxlength="${q.m}"></textarea><div class="cnt" data-c="${q.id}"></div>`;
+ else if(q.t==="money")ctl=`<div class="money"><input type="text" id="${q.id}" name="${q.id}" inputmode="numeric" autocomplete="off" placeholder="0" data-money></div>`;
+ else if(q.t==="people")ctl=`<div class="people" id="${q.id}" role="group" aria-labelledby="${q.id}_l"></div>`;
  else if(q.t==="select")ctl=`<select id="${q.id}" name="${q.id}"><option value="">Elige una opción</option>${q.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
  else ctl=`<div class="opts" id="${q.id}" role="${q.t==="checks"?"group":"radiogroup"}">${q.o.map((o,i)=>`<label><input type="${q.t==="checks"?"checkbox":"radio"}" name="${q.id}" value="${esc(o)}" id="${q.id}_${i}"><span>${esc(o)}</span></label>`).join("")}</div>`;
- const isLab=q.t==="text"||q.t==="area"||q.t==="select";
- return `<div class="q" data-q="${q.id}">${isLab?`<label for="${q.id}">${lab}</label>`:`<div class="lab" id="${q.id}_l">${lab}</div>`}${help}${ctl}</div>`;}
+ const isLab=q.t==="text"||q.t==="area"||q.t==="select"||q.t==="money";
+ return `<div class="q" data-q="${q.id}"><div class="qh">${isLab?`<label for="${q.id}">${lab}</label>`:`<div class="lab" id="${q.id}_l">${lab}</div>`}${infoBtn(q.id,q.l)}</div>${help}${ctl}</div>`;}
+document.querySelector('[data-help="objetivos"]').innerHTML=INFO_SVG;
 for(const k of ["quien","idea","fact","opc","obj"])document.getElementById("g-"+k).innerHTML=G[k].map(qHTML).join("");
 OBJ.forEach((o,i)=>o.num=String(i+1).padStart(2,"0"));
 document.getElementById("objs").innerHTML=OBJ.map(o=>`<label class="obj"><input type="checkbox" name="objetivos" value="${o.k}" id="obj_${o.k}"><span class="kick">${o.num}</span><b>${esc(o.n)}</b><small>${esc(o.d)}</small></label>`).join("");
@@ -264,8 +300,21 @@ const f=document.getElementById("f");
 const val=()=>{const v={objetivos:[]};
  for(const q of ALLQ){if(q.t==="radio"){const c=f.querySelector(`input[name="${q.id}"]:checked`);v[q.id]=c?c.value:""}
   else if(q.t==="checks")v[q.id]=[...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);
+  else if(q.t==="people")v[q.id]=[...document.querySelectorAll(`#${q.id} .pp`)].map(r=>({nombre:r.querySelector("[data-pn]").value.trim(),cargo:r.querySelector("[data-pc]").value.trim()}));
+  else if(q.t==="money"){const d=f.elements[q.id].value.replace(/\D/g,"");v[q.id]=d?Number(d):""}
   else v[q.id]=f.elements[q.id].value.trim()}
  v.objetivos=[...f.querySelectorAll('input[name="objetivos"]:checked')].map(x=>x.value);return v};
+
+// Participantes: una fila (nombre y cargo) por persona, según el número elegido; conserva lo ya escrito.
+function syncPeople(){const box=document.getElementById("participantes"),n=Number(f.elements.n_part.value)||0,rows=box.querySelectorAll(".pp");
+ if(rows.length===n)return;
+ const prev=[...rows].map(r=>[r.querySelector("[data-pn]").value,r.querySelector("[data-pc]").value]);
+ box.innerHTML=Array.from({length:n},(_,i)=>`<div class="pp"><span class="kick">Participante ${i+1}</span><label>Nombre<input type="text" data-pn maxlength="80" autocomplete="off"></label><label>Cargo<input type="text" data-pc maxlength="80" autocomplete="off"></label></div>`).join("");
+ box.querySelectorAll(".pp").forEach((r,i)=>{if(prev[i]){r.querySelector("[data-pn]").value=prev[i][0];r.querySelector("[data-pc]").value=prev[i][1]}});
+ if(f.classList.contains("ro"))box.querySelectorAll("input").forEach(i=>i.readOnly=true)}
+const fmtMoney=x=>x===""||x==null?"":Number(x).toLocaleString("es-CO");
+f.addEventListener("input",e=>{if(!e.target.matches("[data-money]"))return;const d=e.target.value.replace(/\D/g,"").replace(/^0+(?=\d)/,"").slice(0,15);e.target.value=d?fmtMoney(Number(d)):""},true);
+const answered=(q,x)=>q.t==="people"?Array.isArray(x)&&x.length>0&&x.every(p=>p.nombre&&p.cargo):(Array.isArray(x)?x.length>0:x!==""&&x!=null);
 
 function setPrincipal(v){const box=document.getElementById("principal");const cur=v.principal;
  const sel=OBJ.filter(o=>v.objetivos.includes(o.k));
@@ -275,13 +324,13 @@ function visible(q,v){const sec=document.querySelector(`[data-q="${q.id}"]`).clo
  if(sec&&!v.objetivos.includes(sec.id.slice(4)))return false;return q.show?!!q.show(v):true}
 
 let lastObj="";
-function refresh(){const v=val();
+function refresh(){syncPeople();const v=val();
  const key=v.objetivos.join(",");if(key!==lastObj){lastObj=key;setPrincipal(v)}
  OBJ.forEach(o=>document.getElementById("blk_"+o.k).hidden=!v.objetivos.includes(o.k));
  let n=0,req=0,done=0;
  for(const q of ALLQ){const el=document.querySelector(`[data-q="${q.id}"]`),vis=visible(q,v);el.hidden=!vis;if(!vis)continue;
   el.querySelector(".n").textContent="";
-  if(q.r){req++;const x=v[q.id];if(Array.isArray(x)?x.length:x)done++}}
+  if(q.r){req++;if(answered(q,v[q.id]))done++}}
  req++;if(v.objetivos.length)done++;
  n=0;document.querySelectorAll("[data-q],[data-objq]").forEach(el=>{if(el.hidden)return;const q=el.dataset.q?ALLQ.find(x=>x.id===el.dataset.q):null;if(q&&q.sub)return;n++;el.querySelector(".n").textContent=n+". "});
  document.getElementById("sQ").textContent=n;
@@ -299,11 +348,15 @@ function apply(v){f.reset();lastObj="";
  for(const q of ALLQ){const x=v[q.id];if(x==null||x==="")continue;
   if(q.t==="radio"){const c=[...f.querySelectorAll(`input[name="${q.id}"]`)].find(i=>i.value===x);if(c)c.checked=true}
   else if(q.t==="checks")f.querySelectorAll(`input[name="${q.id}"]`).forEach(i=>i.checked=x.includes(i.value));
+  else if(q.t==="people"){syncPeople();document.querySelectorAll(`#${q.id} .pp`).forEach((r,i)=>{if(x[i]){r.querySelector("[data-pn]").value=x[i].nombre||"";r.querySelector("[data-pc]").value=x[i].cargo||""}})}
+  else if(q.t==="money")f.elements[q.id].value=fmtMoney(x);
   else f.elements[q.id].value=x}
  lastObj="";refresh();
  const c=[...f.querySelectorAll('input[name="principal"]')].find(i=>i.value===v.principal);if(c){c.checked=true;refresh()}}
 
-const SAMPLE={objetivos:["quejas","gastos"],principal:"quejas",nombre:"María Pérez",entidad:"Banco de Occidente",area:"Contact center",titulo:"Aviso proactivo de transferencias retenidas",
+const SAMPLE={objetivos:["quejas","gastos"],principal:"quejas",nombre:"María Pérez",entidad:"Banco de Occidente",area:"Contact center",
+ n_part:"2",participantes:[{nombre:"María Pérez",cargo:"Analista de experiencia del cliente"},{nombre:"Jorge Ramírez",cargo:"Coordinador de contact center"}],
+ presupuesto:120000000,ahorro:25000000,ahorro_rec:"Mensual",titulo:"Aviso proactivo de transferencias retenidas",
  problema:"El cliente llama varias veces porque no sabe por qué su transferencia no ha llegado ni cuándo llegará.",
  propuesta:"Enviar una notificación automática por app y SMS cuando una transferencia quede retenida, con el motivo y el tiempo estimado de solución.",
  canal:"App móvil",segmento:"Personas",q_causa:"Información incompleta o confusa",q_momento:"Uso diario o transacciones",q_enfoque:"Informar mejor al cliente",q_frec:"Todos los días",quejas_imp:"Alto",quejas_ev:"Sí, sin fuente",quejas_evt:"Recibimos muchas llamadas diarias por este motivo en el contact center",
@@ -313,10 +366,77 @@ const SAMPLE={objetivos:["quejas","gastos"],principal:"quejas",nombre:"María P�
 const IMP={Bajo:1,Medio:3,Alto:5};
 function profile(v){const p={n_objetivos:v.objetivos.length,objetivo_principal:v.objetivos.length===1?v.objetivos[0]:v.principal};
  OBJ.forEach(o=>{const on=v.objetivos.includes(o.k);p["impacto_"+o.k]=on?(IMP[v[o.k+"_imp"]]??null):null;p["evidencia_"+o.k]=on?(v[o.k+"_ev"]==="Sí, con fuente"?"con fuente":v[o.k+"_ev"]==="Sí, sin fuente"?"sin fuente":"sin cifra"):null});
- Object.assign(p,{canal:v.canal,segmento:v.segmento,mecanismo:v.mecanismo,sistemas:v.sistemas,areas:v.areas,depende_tercero:v.tercero,tiempo:v.tiempo});return p}
+ Object.assign(p,{canal:v.canal,segmento:v.segmento,mecanismo:v.mecanismo,sistemas:v.sistemas,areas:v.areas,depende_tercero:v.tercero,tiempo:v.tiempo,
+  n_participantes:Number(v.n_part)||null,presupuesto:v.presupuesto===""?null:v.presupuesto,ahorro:v.ahorro===""?null:v.ahorro,
+  ahorro_recurrencia:v.ahorro===""?null:(v.ahorro_rec||null)});return p}
 
 function errors(v){const out=[];if(!v.objetivos.length)out.push(["objs","Marca al menos un objetivo"]);
- for(const q of ALLQ){if(!q.r||!visible(q,v))continue;const x=v[q.id];if(!(Array.isArray(x)?x.length:x))out.push([q.id,q.l])}return out}
+ for(const q of ALLQ){if(!q.r||!visible(q,v))continue;if(!answered(q,v[q.id]))out.push([q.id,q.t==="people"?"Escribe el nombre y el cargo de cada participante":q.l])}
+ if(v.ahorro!==""&&(!v.ahorro_rec||v.ahorro_rec==="No aplica"))out.push(["ahorro_rec","Elige cada cuánto se obtiene el ahorro"]);
+ return out}
+
+// ---- Ayuda por pregunta: qué significa (q), cómo responder (r) y ejemplo (e) ----
+const OBJN={quejas:"reducción de quejas",churn:"reducción de churn",ux:"experiencia de usuario",gastos:"gastos operativos"};
+const AYUDA={
+ n_part:{q:"Cuántas personas trabajaron en la idea, contándote a ti. Permite reconocer a todo el equipo que la propuso.",r:"Elige el número y llena el nombre y el cargo de cada persona en las filas que aparecen. Incluye solo a quienes aportaron a la idea, no a quienes la aprobarían.",e:"Si la trabajaste con una compañera de tu área: «2»."},
+ participantes:{q:"El nombre y el cargo de cada persona que participó en la idea, incluido tú.",r:"Escribe nombre y apellidos completos y el cargo actual de cada participante. Al igual que tu nombre, esta información se oculta durante la calificación.",e:"Participante 1: María Pérez, Analista de experiencia del cliente. Participante 2: Jorge Ramírez, Coordinador de contact center."},
+ presupuesto:{q:"El dinero que se necesitaría para implementar la iniciativa: desarrollo, proveedores, licencias, equipos, capacitación o campañas.",r:"Escribe el monto total en pesos colombianos, solo con números. Si no conoces el monto con certeza, déjalo vacío: es mejor sin dato que con una cifra inventada, y Finanzas y Tecnología lo estimarán después.",e:"Si un proveedor cotizó el desarrollo en 120 millones: 120.000.000."},
+ ahorro:{q:"El dinero que la organización dejaría de gastar gracias a la iniciativa, por ejemplo menos horas de asesores, menos pagos a terceros o menos insumos.",r:"Escribe el monto en pesos colombianos y, en la pregunta siguiente, cada cuánto se obtiene. Si la idea no genera ahorro o no conoces el monto, déjalo vacío. Las cifras se verificarán.",e:"Si la idea evita 5.000 llamadas al mes y cada una cuesta unos 5.000 pesos: 25.000.000, mensual."},
+ ahorro_rec:{q:"Cada cuánto se repite el ahorro que escribiste.",r:"<b>Única vez:</b> se ahorra una sola vez, por ejemplo al dejar de renovar un contrato.<br><b>Mensual, trimestral, semestral o anual:</b> el ahorro se repite en ese periodo.<br><b>No aplica:</b> solo si no escribiste un monto de ahorro.",e:"Un ahorro de 25 millones cada mes en horas de asesores: «Mensual»."},
+ nombre:{q:"Tu nombre y apellidos, tal como te conocen en tu entidad. Sirve para contactarte si la idea avanza o si hay que aclarar algo.",r:"Escribe nombre y apellidos completos. Durante la calificación tu nombre se oculta: el comité evalúa la idea, no a la persona.",e:"María Fernanda Pérez Gómez"},
+ entidad:{q:"La entidad del Grupo Aval en la que trabajas.",r:"Elige la entidad que te contrata. Si la idea involucra a otras entidades, lo indicas más adelante en «Colaboración».",e:"Banco de Occidente"},
+ area:{q:"El área en la que trabajas hoy, no necesariamente la que ejecutaría la idea.",r:"Elige la más cercana a tu cargo actual. Si ninguna encaja, marca «Otra». El área que podría liderar la idea se pregunta al final.",e:"Contact center"},
+ titulo:{q:"Un nombre corto que resuma la idea y permita reconocerla entre muchas.",r:"Usa máximo 10 palabras y di qué cambia, no el problema. Evita siglas internas y nombres de proyectos que solo conoce tu equipo.",e:"Aviso proactivo de transferencias retenidas"},
+ problema:{q:"La situación concreta que vive hoy el cliente y que tu idea resuelve. Es la base para entender si la idea vale la pena.",r:"Descríbelo desde el punto de vista del cliente: qué le pasa, cuándo y qué consecuencia tiene. No describas todavía la solución. Si conoces cuántos clientes lo viven, menciónalo.",e:"El cliente no sabe por qué su transferencia no ha llegado ni cuándo llegará, y llama varias veces al contact center."},
+ propuesta:{q:"Qué harías para resolver el problema que describiste.",r:"Explica qué cambia para el cliente y cómo funcionaría, en palabras sencillas. No hace falta el detalle técnico; si conoces el presupuesto, lo indicas en «Cómo se haría».",e:"Enviar una notificación por app y SMS cuando una transferencia quede retenida, con el motivo y el tiempo estimado de solución."},
+ canal:{q:"El canal o punto de contacto donde el cliente vería el cambio.",r:"Elige el canal principal de la idea. Si aplica igual en todos los canales, marca «Todos».",e:"Si la idea es una notificación en la app, elige «App móvil»."},
+ segmento:{q:"El tipo de cliente al que beneficia la idea.",r:"«Personas» son clientes individuales; «Pymes», pequeñas y medianas empresas; «Empresas», medianas, grandes y corporativas. Marca «Todos» solo si aplica igual a todos.",e:"Una cuenta para estudiantes es para «Personas»."},
+ objetivos:{q:"Los resultados de negocio que la idea mejoraría. Cada objetivo que marques abre un bloque de preguntas para medir ese impacto.",r:"Marca solo los objetivos en los que la idea tendría un efecto directo y que puedas explicar.<br><br><b>Reducción de quejas:</b> que el cliente no tenga motivo para quejarse.<br><b>Reducción de churn:</b> que el cliente no se vaya a otro banco o cancele sus productos.<br><b>Experiencia de usuario:</b> que las interacciones sean más fáciles y rápidas.<br><b>Gastos operativos:</b> resolver más con menos contactos, procesos manuales o insumos.",e:"Un aviso que evita llamadas por transferencias retenidas ataca «Reducción de quejas» y «Gastos operativos»."},
+ principal:{q:"Cuando marcas varios objetivos, el principal es aquel en el que la idea tiene más impacto.",r:"La idea se evalúa en todos los objetivos que marcaste; el principal solo ayuda a priorizar y a agrupar ideas parecidas.",e:"Si el aviso de transferencias evita sobre todo quejas y además ahorra algunas llamadas, el principal es «Reducción de quejas»."},
+ q_causa:{q:"El motivo por el que hoy se quejan los clientes y que tu idea elimina o reduce.",r:"Elige la causa raíz, no el síntoma. Si una demora genera cobros errados, la causa es la demora.",e:"Si el cliente se queja porque no entiende el extracto: «Información incompleta o confusa»."},
+ q_momento:{q:"La etapa de la relación con el banco en la que aparece la queja.",r:"Piensa en qué estaba haciendo el cliente cuando surgió el problema.",e:"Una queja por un cobro de cuota de manejo surge en «Cobro o facturación»."},
+ q_enfoque:{q:"Cómo actúa la idea frente a la queja.",r:"<b>Prevenir:</b> la queja no llega a ocurrir.<br><b>Resolver en el primer contacto:</b> se soluciona en la primera interacción, sin escalar.<br><b>Resolver más rápido:</b> se reduce el tiempo de solución.<br><b>Informar mejor:</b> el cliente entiende y no necesita quejarse.",e:"Avisar antes de que el cliente pregunte por su transferencia es «Informar mejor al cliente»."},
+ q_frec:{q:"Cada cuánto ocurre el problema que genera la queja, en general y no a un solo cliente.",r:"Responde según lo que observas en tu trabajo o en los reportes. Si no lo sabes, elige «No sé»: no descarta tu idea.",e:"Si el contact center recibe estas llamadas a diario: «Todos los días»."},
+ c_prod:{q:"El producto que el cliente abandona o cancela y que tu idea ayudaría a conservar. <i>Churn</i> es la tasa de clientes que dejan el banco o un producto.",r:"Elige el producto con mayor riesgo. Si la idea retiene la relación completa con el cliente, marca «Varios productos».",e:"Un beneficio para que no cancelen la tarjeta: «Tarjeta de crédito»."},
+ c_motivo:{q:"La razón principal por la que los clientes se van y que la idea ataca.",r:"Elige el motivo más frecuente que conozcas, por encuestas de salida, quejas o conversaciones con clientes.",e:"Si se van porque otro banco les da mejor tasa: «Mejor oferta de la competencia»."},
+ c_mom:{q:"En qué punto del camino hacia el abandono actúa la idea.",r:"<b>Prevención:</b> antes de cualquier señal de riesgo.<br><b>Al detectar señales:</b> cuando el cliente muestra señales de irse (menos uso, menos saldo).<br><b>Cuando pide cancelar:</b> en el momento de la solicitud.<br><b>Después de cancelar:</b> para recuperarlo.",e:"Una oferta en la llamada de cancelación actúa «Cuando el cliente pide cancelar»."},
+ c_senal:{q:"Un comportamiento medible que indique que el cliente está por irse. Es opcional, pero ayuda a saber si la idea se puede automatizar.",r:"Describe la señal con un dato y un plazo. Evita señales vagas como «cliente insatisfecho».",e:"60 días sin usar la tarjeta, o una caída del 30 % en el saldo promedio en tres meses."},
+ u_mom:{q:"La etapa del recorrido del cliente que la idea hace más fácil.",r:"Elige el momento donde el cliente nota el cambio.",e:"Abrir una cuenta sin ir a la oficina mejora la «Vinculación»."},
+ u_gana:{q:"El beneficio principal que percibe el cliente con la idea.",r:"Elige el beneficio que el cliente mencionaría si le preguntaras qué cambió.",e:"Pedir menos documentos para un crédito: «Menos requisitos o documentos»."},
+ u_antes:{q:"Una comparación entre cómo es hoy la experiencia y cómo sería con tu idea, en pasos o en tiempo. Es opcional, pero hace la mejora mucho más clara.",r:"Usa el formato «Hoy: … → Propuesta: …» con datos concretos.",e:"Hoy: ir a la oficina y esperar 2 días → Propuesta: 3 minutos en la app."},
+ u_ind:{q:"El indicador de experiencia que debería mejorar con la idea.",r:"<b>NPS:</b> cuánto recomendaría el cliente al banco.<br><b>CSAT:</b> satisfacción con una interacción puntual.<br><b>CES:</b> cuánto esfuerzo le costó al cliente hacer algo.<br><b>Abandono del proceso:</b> clientes que empiezan un trámite y no lo terminan.<br>Si no estás seguro, elige «No sé».",e:"Si la idea reduce pasos para hacer un trámite, mejora el «Esfuerzo del cliente (CES)»."},
+ g_tipo:{q:"De dónde sale el ahorro que genera la idea.",r:"Elige la fuente principal del ahorro.",e:"Que el cliente descargue su certificado en la app en vez de pedirlo en oficina: «Migrar a autoservicio»."},
+ g_proc:{q:"El proceso interno que cambia y donde se produce el ahorro.",r:"Nómbralo como lo conoce el área que lo opera, en máximo 100 caracteres.",e:"Atención de consultas por transferencias retenidas."},
+ g_vol:{q:"Cuántas veces al mes ocurre ese proceso. El volumen permite estimar el tamaño del ahorro.",r:"Usa una cifra aproximada de reportes o de tu experiencia. Si no la conoces, marca «No sé».",e:"Si el contact center recibe unas 15.000 llamadas al mes por ese motivo: «10.000 a 100.000 al mes»."},
+ g_rec:{q:"Qué recurso queda libre para otras tareas o deja de gastarse.",r:"Elige el recurso principal; si son varios del mismo peso, marca «Varios».",e:"Menos llamadas al contact center libera «Horas de asesores»."},
+ mecanismo:{q:"La herramienta principal con la que se logra el cambio.",r:"<b>Tecnología:</b> desarrollo o ajuste de un sistema, app o automatización.<br><b>Proceso:</b> cambiar cómo se hace algo, sin desarrollo.<br><b>Capacitación:</b> formar a las personas.<br><b>Comunicación:</b> informar mejor a clientes o empleados.",e:"Reescribir un SMS para que sea claro es «Comunicación»."},
+ herramienta:{q:"Si la idea se puede montar sobre un sistema o herramienta que el Grupo ya tiene. Reutilizar suele hacerla más rápida y barata.",r:"Marca «Sí» solo si conoces la herramienta concreta; te pediremos su nombre.",e:"Usar la plataforma de notificaciones que ya tiene la app: «Sí»."},
+ herr_cual:{q:"El nombre de la herramienta o sistema existente que usaría la idea.",r:"Escríbelo como lo conoce la entidad.",e:"Plataforma de notificaciones de la app."},
+ sistemas:{q:"Cuántos sistemas tecnológicos habría que cambiar para implementar la idea. Es una medida de su complejidad.",r:"Cuenta los sistemas que se modifican, no los que solo se consultan. Si no lo sabes, marca «No sé».",e:"Un cambio en la app y en el sistema de transferencias son «Varios»."},
+ areas:{q:"Cuántas áreas tendrían que trabajar juntas para ponerla en marcha.",r:"Incluye las áreas que deben aprobar, construir u operar la idea.",e:"Canales digitales, Operaciones y Riesgos: «2 o 3»… o «Más de 3» si se suma Jurídica."},
+ tercero:{q:"Si la idea necesita un proveedor externo para construirse u operar.",r:"Marca «Sí» si hay que contratar o integrar a una empresa externa.",e:"Contratar una empresa que opere la línea nocturna: «Sí»."},
+ tiempo:{q:"Cuánto tardaría el cliente en notar el cambio una vez se apruebe la idea.",r:"Sé realista: incluye diseño, construcción, pruebas y aprobaciones. Un plazo demasiado optimista resta credibilidad.",e:"Un ajuste de texto en un mensaje: «Menos de 3 meses». Un nuevo sistema: «6–12 meses» o más."},
+ regulatorio:{q:"Si la idea exige cambiar una norma, un reglamento o pedir autorización a un ente regulador, como la Superintendencia Financiera.",r:"Marca «Sí» si conoces una norma que lo exige. Si no estás seguro, elige «No sé».",e:"Modificar el reglamento de la tarjeta de crédito: «Sí»."},
+ similar:{q:"Si sabes de un proyecto parecido que ya esté en curso en alguna entidad del Grupo. Ayuda a evitar duplicar esfuerzos.",r:"Responde según lo que sepas; no tienes que investigarlo.",e:"Si tu banco ya está construyendo algo parecido: «Sí»."},
+ lider:{q:"El área que, en tu opinión, debería liderar la implementación. Es opcional.",r:"Elige el área con más relación con el cambio.",e:"Una función nueva en la app: «Canales digitales»."},
+ inn_mercado:{q:"Si ya existe algo parecido fuera del Grupo. Es opcional y ayuda a medir qué tan novedosa es la idea.",r:"«Otros bancos» se refiere a la competencia; «otras industrias», a empresas de otros sectores, como telecomunicaciones o comercio.",e:"Si otro banco ya ofrece retiros sin tarjeta: «Sí, en otros bancos»."},
+ inn_tipo:{q:"Qué tan nueva es la idea frente a lo que ya existe.",r:"<b>Mejora:</b> perfecciona algo que ya tenemos.<br><b>Adaptación:</b> trae algo que existe afuera.<br><b>Algo nuevo:</b> no existe ni dentro ni fuera, que tú sepas.",e:"Simplificar el extracto actual es una «Mejora de algo que ya tenemos»."},
+ col_multi:{q:"Si la idea necesita o beneficia a más de una entidad del Grupo. Es opcional.",r:"Marca «Sí» si otras entidades tendrían que participar o se beneficiarían directamente.",e:"Transferencias inmediatas entre bancos del Grupo: «Sí»."},
+ col_ent:{q:"Las otras entidades del Grupo que participarían.",r:"Marca todas las que apliquen, además de la tuya.",e:"Banco de Bogotá y Banco Popular."},
+};
+const ayudaDe=id=>{if(AYUDA[id])return AYUDA[id];
+ const m=id.match(/^(quejas|churn|ux|gastos)_(imp|ev|evt)$/);if(!m)return null;const o=OBJN[m[1]];
+ return {imp:{q:`Qué tan grande sería el efecto de la idea en ${o}.`,r:"<b>Bajo:</b> mejora marginal o para pocos clientes.<br><b>Medio:</b> mejora visible para un grupo importante.<br><b>Alto:</b> cambio grande para muchos clientes o en un proceso masivo.<br>Las cifras se verificarán: una estimación que no coincida con los datos baja el puntaje.",e:"Evitar miles de llamadas al mes sería un impacto «Alto»."},
+  ev:{q:`Si tienes un dato que respalde el impacto en ${o}.`,r:"<b>Con fuente:</b> sabes de dónde sale (un reporte, un tablero, una encuesta).<br><b>Sin fuente:</b> es una estimación tuya o de tu equipo.<br><b>No tengo una cifra:</b> no descarta la idea.<br>Una cifra sin fuente suma lo mínimo en el puntaje.",e:"«12.000 llamadas al mes según el tablero del contact center» es «Sí, con fuente»."},
+  evt:{q:"La cifra concreta y de dónde la sacaste.",r:"Escribe el número, la unidad y el periodo, y la fuente si la tienes. Las cifras se verificarán con los datos del Grupo.",e:"Cerca de 12.000 llamadas al mes por transferencias retenidas, según el tablero del contact center de octubre de 2026."}}[m[2]]};
+const AY=document.getElementById("ayuda");
+document.addEventListener("click",e=>{const b=e.target.closest(".info");if(!b)return;e.preventDefault();
+ const a=ayudaDe(b.dataset.help);if(!a)return;
+ document.getElementById("ayT").textContent=b.dataset.label;
+ document.getElementById("ayQ").innerHTML=a.q;document.getElementById("ayR").innerHTML=a.r;document.getElementById("ayE").innerHTML=a.e;
+ AY.showModal()});
+AY.addEventListener("click",e=>{if(e.target===AY)AY.close()});
+document.getElementById("ayC").addEventListener("click",()=>AY.close());
 
 let last=null;
 f.addEventListener("input",refresh);f.addEventListener("change",refresh);
@@ -342,7 +462,7 @@ document.getElementById("send").addEventListener("click",async()=>{if(!last)retu
 
 async function copy(t){const m=document.getElementById("cpMsg");try{await navigator.clipboard.writeText(t);m.textContent="Copiado."}catch(e){m.textContent="No se pudo copiar: selecciona el texto y cópialo."}}
 document.getElementById("cpJ").addEventListener("click",()=>last&&copy(JSON.stringify(last,null,2)));
-document.getElementById("cpT").addEventListener("click",()=>{if(!last)return;const row={...last.perfil};for(const q of ALLQ){const x=last.respuestas[q.id];row[q.id]=Array.isArray(x)?x.join("; "):(x??"")}
+document.getElementById("cpT").addEventListener("click",()=>{if(!last)return;const row={...last.perfil};for(const q of ALLQ){const x=last.respuestas[q.id];row[q.id]=Array.isArray(x)?x.map(p=>p&&typeof p==="object"?`${p.nombre} (${p.cargo})`:p).join("; "):(x??"")}
  const ks=Object.keys(row),cl=s=>String(s??"").replace(/[\t\n\r]+/g," ");copy(ks.join("\t")+"\n"+ks.map(k=>cl(row[k])).join("\t"))});
 const closeD=()=>{document.getElementById("dlg").hidden=true};
 document.getElementById("close").addEventListener("click",closeD);

@@ -119,7 +119,9 @@ export async function toXlsx(ideas) {
   const keys = (pick) => { const seen = new Set(); ideas.forEach(i => Object.keys(pick(i) || {}).forEach(k => seen.add(k))); return [...seen]; };
   const perfilKeys = keys(i => i.perfil);
   const respKeys = keys(i => i.respuestas);
-  const cell = (v) => Array.isArray(v) ? v.join("; ") : (v ?? "");
+  const cell = (v) => Array.isArray(v)
+    ? v.map(x => x && typeof x === "object" ? `${x.nombre ?? ""} (${x.cargo ?? ""})` : x).join("; ")
+    : (v ?? "");
 
   const wb = new ExcelJS.Workbook();
   wb.creator = "INNSTINTO DIGITAL";
