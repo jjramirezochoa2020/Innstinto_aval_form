@@ -194,7 +194,7 @@ const G={
   {id:"participantes",t:"people",l:"Nombre de cada participante",r:1,sub:1,show:v=>!!v.n_part,cat:"seguimiento y equipos"},
   {id:"sponsor",t:"text",l:"Sponsor de la idea",h:"Opcional. Nombre y cargo del líder que respalda la idea, si lo hay.",m:120,cat:"seguimiento y equipos"}],
  idea:[
-  {id:"idea",t:"area",l:"Cuéntanos tu idea",m:1600,r:1,cat:"clasificación y agrupación"}],
+  {id:"idea",t:"area",guide:1,l:"Cuéntanos tu idea",m:1600,r:1,cat:"clasificación y agrupación"}],
  sobre:[
   {id:"objetivo",t:"radio",l:"¿Qué objetivo ataca?",o:["Quejas","Churn","Experiencia","Gastos operativos","Otro","No sé"],r:1,cat:"clasificación por objetivo"},
   {id:"clientes",t:"radio",l:"¿A qué clientes afecta?",o:["Personas","Pymes","Empresas","Todos","No sé"],r:1,cat:"agrupación"},
@@ -203,7 +203,7 @@ const G={
   {id:"evidencia",t:"radio",l:"¿Cómo sabes que es un problema?",o:["Datos o quejas","Encuestas","Vivencia propia","No sé"],r:1,cat:"suficiencia de información"},
   {id:"complejidad",t:"radio",l:"¿Qué tan compleja la ves?",o:["Proceso","Tecnología","Desarrollo nuevo","Varias entidades","No sé"],r:1,cat:"complejidad"},
   {id:"legal",t:"radio",l:"¿Conoces algún factor legal o de manejo de información que condicione la idea?",o:["Sí","No","No sé"],r:1,cat:"complejidad y riesgo"},
-  {id:"legal_cual",t:"text",l:"¿Cuál factor?",h:"Por ejemplo, una norma, un permiso del cliente o una restricción sobre datos personales.",m:200,r:1,sub:1,show:v=>v.legal==="Sí",cat:"complejidad y riesgo"},
+  {id:"legal_cual",t:"area",l:"Detalla el factor legal o de manejo de información",h:"Qué norma o restricción es y qué parte de la idea afecta. Por ejemplo, una norma, un permiso del cliente o una restricción sobre datos personales.",m:500,r:1,sub:1,show:v=>v.legal==="Sí",cat:"complejidad y riesgo"},
   {id:"parecido",t:"radio",l:"¿Ya existe algo parecido?",o:["Sí","No","No sé"],r:1,cat:"agrupación y aprendizaje"},
   {id:"parecido_cual",t:"text",l:"¿Cuál?",h:"Nombre o breve descripción de lo que ya existe y dónde.",m:150,r:1,sub:1,show:v=>v.parecido==="Sí",cat:"agrupación y aprendizaje"}],
  taller:[
@@ -221,6 +221,7 @@ function qHTML(q){ALLQ.push(q);
  let ctl="";
  if(q.t==="text")ctl=`<input type="text" id="${q.id}" name="${q.id}" maxlength="${q.m||200}" autocomplete="off">`;
  else if(q.t==="email")ctl=`<input type="email" id="${q.id}" name="${q.id}" maxlength="${q.m}" autocomplete="email" inputmode="email">`;
+ else if(q.t==="area"&&!q.guide)ctl=`<textarea id="${q.id}" name="${q.id}" maxlength="${q.m}" aria-describedby="${q.id}_c"></textarea><div class="cnt" id="${q.id}_c" data-c="${q.id}"></div>`;
  else if(q.t==="area")ctl=`<ol class="guide" id="${q.id}_g"><li>¿Cuál es el problema?</li><li>¿A quién afecta?</li><li>¿Qué propones?</li></ol><textarea id="${q.id}" name="${q.id}" maxlength="${q.m}" aria-describedby="${q.id}_g ${q.id}_c" placeholder="Responde las tres preguntas en un texto corrido, en palabras sencillas."></textarea><div class="cnt" id="${q.id}_c" data-c="${q.id}"></div>`;
  else if(q.t==="people")ctl=`<div class="people" id="${q.id}" role="group" aria-labelledby="${q.id}_l"></div>`;
  else if(q.t==="select")ctl=`<select id="${q.id}" name="${q.id}"><option value="">Elige una opción</option>${q.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
@@ -256,6 +257,7 @@ function refresh(){syncPeople();const v=val();let req=0,done=0;
  const w=words(v.idea),c=document.querySelector('[data-c="idea"]');
  c.textContent=w===0?`De ${MIN_W} a ${MAX_W} palabras`:w<MIN_W?`${w} palabras · faltan ${MIN_W-w} para el mínimo`:w>MAX_W?`${w} palabras · sobran ${w-MAX_W}`:`${w} palabras`;
  c.classList.toggle("over",w>MAX_W);c.classList.toggle("ok",w>=MIN_W&&w<=MAX_W);
+ document.querySelectorAll(".cnt").forEach(x=>{const q=ALLQ.find(y=>y.id===x.dataset.c);if(q.guide)return;const n=(v[q.id]||"").length;x.textContent=n+" / "+q.m;x.classList.toggle("over",n>=q.m)});
  save(v);return v}
 
 const KEY="fase2-preformulario";
@@ -272,7 +274,7 @@ function apply(v){f.reset();
 const SAMPLE={nombre:"María Pérez",correo:"maria.perez@ejemplo.com",entidad:"Banco de Occidente",n_part:"2",
  participantes:[{nombre:"María Pérez"},{nombre:"Jorge Ramírez"}],sponsor:"Laura Gómez, gerente de servicio al cliente",
  idea:"Cuando una transferencia queda retenida, el cliente no sabe por qué ni cuándo llegará el dinero, así que llama varias veces al contact center y termina poniendo una queja. Afecta sobre todo a personas que envían dinero a familiares o pagan a proveedores desde la app. Propongo enviar una notificación automática por la app y por SMS en el momento en que la transferencia quede retenida, con el motivo en palabras sencillas y el tiempo estimado de solución.",
- objetivo:"Quejas",clientes:"Personas",canal:"App o web",frecuencia:"Diario",evidencia:"Datos o quejas",complejidad:"Tecnología",legal:"Sí",legal_cual:"Enviar SMS requiere la autorización de tratamiento de datos del cliente (Ley 1581 de 2012)",
+ objetivo:"Quejas",clientes:"Personas",canal:"App o web",frecuencia:"Diario",evidencia:"Datos o quejas",complejidad:"Tecnología",legal:"Sí",legal_cual:"Enviar SMS con el motivo de la retención requiere la autorización de tratamiento de datos del cliente (Ley 1581 de 2012). Los clientes que no la hayan dado solo recibirían el aviso dentro de la app.",
  parecido:"Sí",parecido_cual:"Las alertas de compras con tarjeta que ya envía la app",taller:"Sí, con equipo"};
 
 function profile(v){return {objetivo:v.objetivo,n_participantes:Number(v.n_part)||null,tiene_sponsor:v.sponsor?"Sí":"No",
@@ -300,7 +302,7 @@ const AYUDA={
  evidencia:{q:"De dónde sale tu certeza de que el problema existe.",r:"<b>Datos o quejas:</b> lo ves en reportes, tableros o registros de quejas.<br><b>Encuestas:</b> aparece en encuestas a clientes.<br><b>Vivencia propia:</b> lo has vivido o visto en tu trabajo diario.<br>Si hay varias fuentes, elige la más sólida.",e:"Si el tablero de quejas muestra muchos reclamos por el mismo motivo: «Datos o quejas»."},
  complejidad:{q:"Qué haría falta, principalmente, para poner en marcha la idea. Es una medida de su complejidad.",r:"<b>Proceso:</b> cambiar cómo se hace algo, sin tecnología nueva.<br><b>Tecnología:</b> ajustar un sistema o herramienta que ya existe.<br><b>Desarrollo nuevo:</b> construir un sistema o funcionalidad que no existe.<br><b>Varias entidades:</b> requiere que trabajen juntas varias entidades del Grupo.<br>Elige la que más pese; si no lo sabes, «No sé».",e:"Enviar un aviso desde la plataforma de notificaciones que ya tiene la app: «Tecnología»."},
  legal:{q:"Si sabes de alguna norma, regulación o regla sobre el manejo de información que limite la idea o que haya que cumplir para ponerla en marcha.",r:"Piensa en, por ejemplo:<br><b>Normas del sector financiero:</b> circulares de la Superintendencia Financiera o reglamentos de productos.<br><b>Datos personales:</b> autorización del cliente para usar sus datos o para contactarlo (habeas data).<br><b>Seguridad de la información:</b> datos que no pueden salir de ciertos sistemas o compartirse con terceros o entre entidades.<br>Marca «Sí» solo si conoces el factor concreto; te pediremos cuál. Si no estás seguro, elige «No sé»: no descarta tu idea.",e:"Si la idea envía mensajes al celular del cliente y se necesita su autorización para usar sus datos: «Sí»."},
- legal_cual:{q:"El factor legal o de manejo de información que conoces y que condiciona la idea.",r:"Descríbelo en una frase: qué norma o restricción es y qué parte de la idea afecta. Si conoces el nombre o número de la norma, inclúyelo.",e:"Enviar SMS requiere la autorización de tratamiento de datos del cliente (Ley 1581 de 2012)."},
+ legal_cual:{q:"Los detalles del factor legal o de manejo de información que conoces y que condiciona la idea.",r:"Explica qué norma o restricción es, qué parte de la idea afecta y, si lo sabes, qué haría falta para cumplirla. Si conoces el nombre o número de la norma, inclúyelo. Máximo 500 caracteres.",e:"Enviar SMS requiere la autorización de tratamiento de datos del cliente (Ley 1581 de 2012)."},
  parecido:{q:"Si ya existe algo similar a tu idea, dentro o fuera del Grupo. Ayuda a agrupar ideas parecidas y a aprender de lo que ya se hizo.",r:"Marca «Sí» si conoces algo parecido; te pediremos cuál. No tienes que investigarlo: responde según lo que sepas.",e:"Si otro banco ya avisa por la app cuando una transferencia se retiene: «Sí»."},
  parecido_cual:{q:"Qué es lo que ya existe y dónde lo viste.",r:"Escribe el nombre o una descripción corta y la entidad o empresa.",e:"Las alertas de compras con tarjeta que ya envía la app de mi banco."},
  taller:{q:"Cómo quieres participar en el siguiente paso: un taller donde las ideas se desarrollan en detalle.",r:"<b>Sí, solo:</b> irías tú a desarrollarla.<br><b>Sí, con equipo:</b> irías con las personas que participaron en la idea.<br><b>Que la desarrollen otros:</b> prefieres entregar la idea para que otro equipo la trabaje.",e:"Si la idea la trabajaste con un compañero y ambos quieren desarrollarla: «Sí, con equipo»."}
