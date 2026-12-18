@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre formulario de ideas</title>
+<meta name="description" content="Versión corta del formulario de ideas de innovación en servicio al cliente: tus datos, tu idea en tus palabras y ocho preguntas rápidas para clasificarla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/img/simbolo-innstinto-digital.png">
+<meta name="theme-color" content="#0B1F3A">
+<style>
+/* Paleta corporativa INNSTINTO DIGITAL (Manual de marca V12, p. 31). Misma estructura y estilos que el formulario completo (index.html). */
+:root{color-scheme:light;--navy:#0B1F3A;--orange:#C94F22;--gray:#F4F6F8;--white:#FFFFFF;
+ --bg:var(--white);--ink:var(--navy);--mute:color-mix(in srgb,var(--navy) 72%,var(--white));--brand:var(--navy);--accent:var(--navy);--coral:var(--orange);--soft:var(--gray);--line:color-mix(in srgb,var(--navy) 18%,var(--white));--card:var(--white)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Co-branding en alianza (Manual de marca V12, pp. 22-23) */
+.cob{background:var(--white);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.cob .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:28px}
+.cob img{display:block;width:auto}
+.cob .aval{height:48px}.cob .inn{height:40px}
+.cob .sep{align-self:stretch;width:1px;background:var(--navy)}
+@media(max-width:600px){.cob .in{gap:20px}.cob .aval{height:40px}.cob .inn{height:34px}}
+
+.top{background:var(--brand);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.top .in{max-width:1240px;margin:auto;display:grid;gap:16px}
+.top .kick{color:var(--gray)}
+.top h1{font-size:clamp(30px,4vw,40px);max-width:22ch}.top h1 em{font-style:normal;color:var(--orange)}
+.top p{margin:0;max-width:68ch;color:var(--gray)}
+.warn{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.07);border-left:4px solid var(--orange);border-radius:6px;padding:12px 16px;max-width:760px;color:var(--white);font-size:15px}
+.warn .ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--orange);color:var(--white);font-weight:700;font-size:14px}
+.warn b{color:var(--white)}
+.demo{font-size:13px;color:var(--gray);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.demo button,.demo a{text-decoration:none;display:inline-flex;align-items:center;background:transparent;border:1px solid var(--gray);color:var(--white);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.demo button:hover,.demo a:hover{background:rgba(255,255,255,.1)}
+
+.wrap{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 64px;display:grid;gap:28px}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 300px;align-items:start}}
+aside{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:8px}
+@media(min-width:980px){aside{top:16px;order:2;padding:0}}
+.panel{background:var(--soft);border-radius:8px;padding:16px 18px;display:grid;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat b{display:block;font:700 26px/1.1 Montserrat,sans-serif;color:var(--orange)}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;color:var(--white);background:var(--navy)}
+.panel small{color:var(--mute);font-size:13px}
+@media(max-width:979px){.panel{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 14px}.panel .hide-s{display:none}}
+
+form{display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:18px}
+.sec{border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,26px);background:var(--card);display:grid;gap:18px}
+.sec>header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sec h2{font-size:clamp(24px,2.8vw,30px)}
+.tag{font-size:13px;color:var(--mute)}
+.q{display:grid;gap:8px}
+.qh{display:flex;align-items:flex-start;gap:6px}
+.qh>label,.qh>.lab{font-weight:600}
+.info{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin:-4px 0 -4px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--navy);cursor:pointer}
+.info svg{width:22px;height:22px}
+.info:hover{background:var(--gray)}
+#ayuda{border:0;border-top:6px solid var(--orange);border-radius:8px;padding:clamp(18px,3vw,28px);max-width:min(560px,calc(100vw - 32px));width:100%;color:var(--ink);background:var(--bg)}
+#ayuda::backdrop{background:rgba(11,31,58,.6)}
+#ayuda h2{font-size:clamp(20px,2.4vw,24px);margin:0 0 14px;padding-right:8px}
+#ayuda h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin:16px 0 4px}
+#ayuda p{margin:0}
+#ayuda .ej{background:var(--soft);border-radius:6px;padding:10px 14px}
+#ayuda .btn{margin-top:20px}
+.q .n{color:var(--orange);font-variant-numeric:tabular-nums}
+.q .req{color:var(--coral)}
+.help{font-size:14px;color:var(--mute);margin-top:-4px}
+.guide{margin:0;padding:12px 16px 12px 36px;background:var(--soft);border-radius:6px;font-size:15px;display:grid;gap:2px}
+.guide li::marker{color:var(--orange);font-weight:700}
+input[type=text],input[type=email],select,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:11px 12px;background:var(--bg);min-height:46px}
+input[type=text]:focus,input[type=email]:focus,select:focus,textarea:focus{border-color:var(--navy)}
+textarea{min-height:96px;resize:vertical}
+textarea#idea{min-height:200px}
+.people{display:grid;gap:10px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:var(--soft);border-radius:6px;padding:12px 14px}
+.pp .kick{color:var(--orange)}
+.pp label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.pp input{font-weight:400}
+.cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:-4px}.cnt.over{color:var(--coral)}.cnt.ok{color:var(--navy)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
+.opts input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--white);font-weight:600}
+.opts label:hover span{border-color:var(--navy)}
+.opts input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.miss{box-shadow:0 0 0 2px var(--orange);border-radius:6px}
+[hidden]{display:none!important}
+/* Pestaña de ejemplo: solo lectura, sin aspecto de campo deshabilitado */
+.ro select:disabled,.ro textarea[readonly],.ro input[readonly]{opacity:1;color:var(--ink);background:var(--bg);cursor:default}
+.ro .opts label,.ro .opts input{cursor:default}
+.ro .opts label:hover input:not(:checked)+span{border-color:var(--line)}
+
+.send{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:10px 22px;border-radius:6px;border:0;background:var(--orange);color:var(--white);font-weight:700;cursor:pointer;font-size:16px}
+.btn:hover{background:color-mix(in srgb,var(--orange) 88%,#000)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.alt{background:transparent;color:var(--navy);border:1px solid var(--navy);font-weight:600}
+.btn.alt:hover{background:var(--gray)}
+.errs{background:color-mix(in srgb,var(--orange) 10%,var(--bg));border-left:4px solid var(--orange);border-radius:6px;padding:12px 16px}
+.errs ul{margin:6px 0 0;padding-left:20px}.errs a{color:var(--ink)}
+
+.foot{background:var(--navy);color:var(--gray);padding:24px max(5vw,16px);font-size:13px}.foot .in{max-width:1240px;margin:auto;display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.foot b{color:var(--white);letter-spacing:.04em}
+
+.dlg{position:fixed;inset:0;background:rgba(11,31,58,.7);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg>div{background:var(--bg);border-radius:8px;border-top:6px solid var(--orange);max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.dlg h2{font-size:28px}
+.dlg pre{background:var(--soft);border-radius:6px;padding:12px;font-size:13px;max-height:280px;overflow:auto;margin:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.kv div{background:var(--soft);border-radius:6px;padding:8px 12px;font-size:14px}.kv b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="cob"><div class="in">
+  <img class="aval" src="/img/logo-grupo-aval.png" alt="Grupo Aval" width="164" height="48">
+  <span class="sep" aria-hidden="true"></span>
+  <img class="inn" src="/img/logo-innstinto-digital-navy.png" alt="INNSTINTO DIGITAL" width="160" height="40">
+</div></div>
+<header class="top"><div class="in">
+  <span class="kick">Fase 2 · Innovación en Servicio al Cliente</span>
+  <h1>Pre formulario <em>de ideas</em></h1>
+  <p>Prototipo de INNSTINTO DIGITAL para la Fase 2 · Innovación en Servicio al Cliente · Grupo Aval. Cuéntanos tu idea en tus palabras y responde ocho preguntas rápidas: toma unos 5 minutos.</p>
+  <div class="warn"><span class="ic" aria-hidden="true">!</span><span><b>No necesitas tener todas las respuestas.</b> Si no sabes una respuesta, elige «No sé»: no descarta tu idea.</span></div>
+  <div class="demo"><span id="demoNote">Formulario en blanco.</span><button type="button" id="blank">Empezar en blanco</button><a href="/preformulario?ejemplo=1" target="_blank" rel="noopener" id="sample" aria-label="Cargar ejemplo (se abre en una pestaña nueva)">Cargar ejemplo ↗</a></div>
+</div></header>
+
+<main class="wrap">
+<aside aria-label="Resumen del formulario"><div class="panel">
+  <div class="stats">
+    <div class="stat"><b id="sQ">0</b><span>preguntas</span></div>
+    <div class="stat"><b id="sT">5</b><span>minutos aprox.</span></div>
+    <div class="stat"><b id="sP">0%</b><span>obligatorias</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="pBar"></i></div>
+  <div class="chips" id="sChips"></div>
+  <small class="hide-s">Es la versión corta del formulario de ideas. Las respuestas se usan para clasificar y agrupar las ideas y para organizar los talleres.</small>
+</div></aside>
+
+<form id="f" novalidate>
+<section class="sec" id="sec-datos"><header><h2>Tus datos y tu equipo</h2><span class="tag">Se oculta durante la calificación</span></header><fieldset id="g-datos"></fieldset></section>
+<section class="sec" id="sec-idea"><header><h2>Tu idea en tus palabras</h2><span class="tag">De 40 a 200 palabras, sin siglas internas</span></header><fieldset id="g-idea"></fieldset></section>
+<section class="sec" id="sec-sobre"><header><h2>Sobre tu idea</h2><span class="tag">Una opción por pregunta. «No sé» no descarta tu idea.</span></header><fieldset id="g-sobre"></fieldset></section>
+<section class="sec" id="sec-taller"><header><h2>Taller</h2><span class="tag">Cómo quieres seguir con tu idea</span></header><fieldset id="g-taller"></fieldset></section>
+<section class="sec" id="sec-send"><header><h2>Revisar y enviar</h2></header>
+  <div class="errs" id="errs" hidden></div>
+  <div class="send"><button class="btn" type="submit">Revisar y enviar</button><button class="btn alt" type="button" id="clr">Borrar respuestas</button></div>
+</section>
+</form>
+</main>
+<footer class="foot"><div class="in"><b>INNSTINTO DIGITAL</b><span class="kick">Innovación · Transformación digital · Gestión del entorno</span></div></footer>
+
+<dialog id="ayuda" aria-labelledby="ayT">
+  <h2 id="ayT"></h2>
+  <h3>Qué significa</h3><p id="ayQ"></p>
+  <h3>Cómo responder</h3><p id="ayR"></p>
+  <h3>Ejemplo</h3><p class="ej" id="ayE"></p>
+  <button class="btn" type="button" id="ayC">Entendido</button>
+</dialog>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+  <h2 id="dlgT">Idea lista para enviar</h2>
+  <p style="margin:0">Así recibimos tu idea. Revisa que todo esté bien antes de enviarla.</p>
+  <div class="kv" id="kv"></div>
+  <pre id="json"></pre>
+  <div class="send"><button class="btn" type="button" id="send">Enviar idea</button><button class="btn alt" type="button" id="cpJ">Copiar JSON</button><button class="btn alt" type="button" id="cpT">Copiar fila para Excel</button><button class="btn alt" type="button" id="close">Volver al formulario</button><span id="cpMsg" class="tag"></span></div>
+  <p id="sendMsg" role="status" style="margin:0"></p>
+</div></div>
+
+<script>
+{
+// Pestaña de ejemplo (/preformulario?ejemplo=1): ejemplo de solo lectura, sin tocar el borrador y sin envío.
+const EX=new URLSearchParams(location.search).has("ejemplo");
+const ENT=["Banco de Bogotá","Banco de Occidente","Banco Popular","Banco AV Villas","Porvenir","Corficolombiana","Grupo Aval (holding)","Otra"];
+const MIN_W=40,MAX_W=200;
+// cat: para qué se usa cada respuesta en el análisis (no se muestra a quien responde).
+const G={
+ datos:[
+  {id:"nombre",t:"text",l:"Nombre completo",m:80,r:1,cat:"seguimiento y equipos"},
+  {id:"correo",t:"email",l:"Correo electrónico",h:"Para contactarte si la idea avanza.",m:120,r:1,cat:"seguimiento y equipos"},
+  {id:"entidad",t:"select",l:"Entidad",o:ENT,r:1,cat:"seguimiento y equipos"},
+  {id:"n_part",t:"select",l:"¿Cuántas personas participaron en la idea?",h:"Cuéntate a ti. Al elegir el número aparece un campo para el nombre de cada participante.",o:["1","2","3","4","5","6","7","8","9","10"],r:1,cat:"seguimiento y equipos"},
+  {id:"participantes",t:"people",l:"Nombre de cada participante",r:1,sub:1,show:v=>!!v.n_part,cat:"seguimiento y equipos"},
+  {id:"sponsor",t:"text",l:"Sponsor de la idea",h:"Opcional. Nombre y cargo del líder que respalda la idea, si lo hay.",m:120,cat:"seguimiento y equipos"}],
+ idea:[
+  {id:"idea",t:"area",l:"Cuéntanos tu idea",m:1600,r:1,cat:"clasificación y agrupación"}],
+ sobre:[
+  {id:"objetivo",t:"radio",l:"¿Qué objetivo ataca?",o:["Quejas","Churn","Experiencia","Gastos operativos","Otro","No sé"],r:1,cat:"clasificación por objetivo"},
+  {id:"clientes",t:"radio",l:"¿A qué clientes afecta?",o:["Personas","Pymes","Empresas","Todos","No sé"],r:1,cat:"agrupación"},
+  {id:"canal",t:"radio",l:"¿En qué canal ocurre?",o:["App o web","Oficina","Contact center","Otro","No sé"],r:1,cat:"agrupación"},
+  {id:"frecuencia",t:"radio",l:"¿Con qué frecuencia pasa?",o:["Diario","Semanal","Mensual","Ocasional","No sé"],r:1,cat:"suficiencia de información"},
+  {id:"evidencia",t:"radio",l:"¿Cómo sabes que es un problema?",o:["Datos o quejas","Encuestas","Vivencia propia","No sé"],r:1,cat:"suficiencia de información"},
+  {id:"complejidad",t:"radio",l:"¿Qué tan compleja la ves?",o:["Proceso","Tecnología","Desarrollo nuevo","Varias entidades","No sé"],r:1,cat:"complejidad"},
+  {id:"parecido",t:"radio",l:"¿Ya existe algo parecido?",o:["Sí","No","No sé"],r:1,cat:"agrupación y aprendizaje"},
+  {id:"parecido_cual",t:"text",l:"¿Cuál?",h:"Nombre o breve descripción de lo que ya existe y dónde.",m:150,r:1,sub:1,show:v=>v.parecido==="Sí",cat:"agrupación y aprendizaje"}],
+ taller:[
+  {id:"taller",t:"radio",l:"¿Quieres llevarla al taller?",o:["Sí, solo","Sí, con equipo","Que la desarrollen otros"],r:1,cat:"talleres"}]
+};
+
+const ALLQ=[];const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>String(s||"").trim().split(/\s+/).filter(Boolean).length;
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const INFO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
+const infoBtn=(id,label)=>`<button type="button" class="info" data-help="${id}" data-label="${esc(label)}" aria-label="Qué significa: ${esc(label)}" aria-haspopup="dialog">${INFO_SVG}</button>`;
+function qHTML(q){ALLQ.push(q);
+ const lab=`<span class="n"></span>${esc(q.l)}${q.r?' <span class="req" aria-label="obligatoria">*</span>':''}`;
+ const help=q.h?`<div class="help">${esc(q.h)}</div>`:"";
+ let ctl="";
+ if(q.t==="text")ctl=`<input type="text" id="${q.id}" name="${q.id}" maxlength="${q.m||200}" autocomplete="off">`;
+ else if(q.t==="email")ctl=`<input type="email" id="${q.id}" name="${q.id}" maxlength="${q.m}" autocomplete="email" inputmode="email">`;
+ else if(q.t==="area")ctl=`<ol class="guide" id="${q.id}_g"><li>¿Cuál es el problema?</li><li>¿A quién afecta?</li><li>¿Qué propones?</li></ol><textarea id="${q.id}" name="${q.id}" maxlength="${q.m}" aria-describedby="${q.id}_g ${q.id}_c" placeholder="Responde las tres preguntas en un texto corrido, en palabras sencillas."></textarea><div class="cnt" id="${q.id}_c" data-c="${q.id}"></div>`;
+ else if(q.t==="people")ctl=`<div class="people" id="${q.id}" role="group" aria-labelledby="${q.id}_l"></div>`;
+ else if(q.t==="select")ctl=`<select id="${q.id}" name="${q.id}"><option value="">Elige una opción</option>${q.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+ else ctl=`<div class="opts" id="${q.id}" role="radiogroup" aria-labelledby="${q.id}_l">${q.o.map((o,i)=>`<label><input type="radio" name="${q.id}" value="${esc(o)}" id="${q.id}_${i}"><span>${esc(o)}</span></label>`).join("")}</div>`;
+ const isLab=["text","email","area","select"].includes(q.t);
+ return `<div class="q" data-q="${q.id}"><div class="qh">${isLab?`<label for="${q.id}">${lab}</label>`:`<div class="lab" id="${q.id}_l">${lab}</div>`}${infoBtn(q.id,q.l)}</div>${help}${ctl}</div>`;}
+for(const k in G)document.getElementById("g-"+k).innerHTML=G[k].map(qHTML).join("");
+
+const f=document.getElementById("f");
+const val=()=>{const v={};
+ for(const q of ALLQ){if(q.t==="radio"){const c=f.querySelector(`input[name="${q.id}"]:checked`);v[q.id]=c?c.value:""}
+  else if(q.t==="people")v[q.id]=[...document.querySelectorAll(`#${q.id} .pp`)].map(r=>({nombre:r.querySelector("[data-pn]").value.trim()}));
+  else v[q.id]=f.elements[q.id].value.trim()}
+ return v};
+
+// Participantes: un campo de nombre por persona, según el número elegido; conserva lo ya escrito.
+function syncPeople(){const box=document.getElementById("participantes"),n=Number(f.elements.n_part.value)||0,rows=box.querySelectorAll(".pp");
+ if(rows.length===n)return;
+ const prev=[...rows].map(r=>r.querySelector("[data-pn]").value);
+ box.innerHTML=Array.from({length:n},(_,i)=>`<div class="pp"><label><span class="kick">Participante ${i+1}</span><input type="text" data-pn maxlength="80" autocomplete="off" aria-label="Nombre del participante ${i+1}"></label></div>`).join("");
+ box.querySelectorAll("[data-pn]").forEach((x,i)=>{if(prev[i])x.value=prev[i]});
+ if(f.classList.contains("ro"))box.querySelectorAll("input").forEach(i=>i.readOnly=true)}
+const answered=(q,x)=>q.t==="people"?Array.isArray(x)&&x.length>0&&x.every(p=>p.nombre):x!==""&&x!=null;
+const visible=(q,v)=>q.show?!!q.show(v):true;
+
+function refresh(){syncPeople();const v=val();let req=0,done=0;
+ for(const q of ALLQ){const el=document.querySelector(`[data-q="${q.id}"]`),vis=visible(q,v);el.hidden=!vis;if(!vis)continue;
+  if(q.r){req++;if(answered(q,v[q.id])&&(q.id!=="idea"||words(v.idea)>=MIN_W))done++}}
+ let n=0;for(const q of ALLQ){const el=document.querySelector(`[data-q="${q.id}"]`);el.querySelector(".n").textContent="";if(el.hidden||q.sub)continue;n++;el.querySelector(".n").textContent=n+". "}
+ document.getElementById("sQ").textContent=n;
+ const p=Math.round(done/req*100);document.getElementById("sP").textContent=p+"%";document.getElementById("pBar").style.width=p+"%";
+ document.getElementById("sChips").innerHTML=v.objetivo?`<span class="chip">${esc(v.objetivo==="No sé"?"Objetivo por definir":v.objetivo)}</span>`+(v.taller?`<span class="chip">Taller: ${esc(v.taller)}</span>`:""):'<small>Aún no has elegido el objetivo.</small>';
+ const w=words(v.idea),c=document.querySelector('[data-c="idea"]');
+ c.textContent=w===0?`De ${MIN_W} a ${MAX_W} palabras`:w<MIN_W?`${w} palabras · faltan ${MIN_W-w} para el mínimo`:w>MAX_W?`${w} palabras · sobran ${w-MAX_W}`:`${w} palabras`;
+ c.classList.toggle("over",w>MAX_W);c.classList.toggle("ok",w>=MIN_W&&w<=MAX_W);
+ save(v);return v}
+
+const KEY="fase2-preformulario";
+function save(v){if(EX)return;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function apply(v){f.reset();
+ if(v.n_part)f.elements.n_part.value=v.n_part;
+ syncPeople();
+ for(const q of ALLQ){const x=v[q.id];if(x==null||x==="")continue;
+  if(q.t==="radio"){const c=[...f.querySelectorAll(`input[name="${q.id}"]`)].find(i=>i.value===x);if(c)c.checked=true}
+  else if(q.t==="people")document.querySelectorAll(`#${q.id} [data-pn]`).forEach((r,i)=>{if(x[i])r.value=x[i].nombre||""});
+  else f.elements[q.id].value=x}
+ refresh()}
+
+const SAMPLE={nombre:"María Pérez",correo:"maria.perez@ejemplo.com",entidad:"Banco de Occidente",n_part:"2",
+ participantes:[{nombre:"María Pérez"},{nombre:"Jorge Ramírez"}],sponsor:"Laura Gómez, gerente de servicio al cliente",
+ idea:"Cuando una transferencia queda retenida, el cliente no sabe por qué ni cuándo llegará el dinero, así que llama varias veces al contact center y termina poniendo una queja. Afecta sobre todo a personas que envían dinero a familiares o pagan a proveedores desde la app. Propongo enviar una notificación automática por la app y por SMS en el momento en que la transferencia quede retenida, con el motivo en palabras sencillas y el tiempo estimado de solución.",
+ objetivo:"Quejas",clientes:"Personas",canal:"App o web",frecuencia:"Diario",evidencia:"Datos o quejas",complejidad:"Tecnología",
+ parecido:"Sí",parecido_cual:"Las alertas de compras con tarjeta que ya envía la app",taller:"Sí, con equipo"};
+
+function profile(v){return {objetivo:v.objetivo,n_participantes:Number(v.n_part)||null,tiene_sponsor:v.sponsor?"Sí":"No",
+ palabras_idea:words(v.idea),respuestas_no_se:G.sobre.filter(q=>v[q.id]==="No sé").length}}
+
+function errors(v){const out=[];
+ for(const q of ALLQ){if(!q.r||!visible(q,v))continue;if(!answered(q,v[q.id]))out.push([q.id,q.t==="people"?"Escribe el nombre de cada participante":q.l])}
+ if(v.correo&&!EMAIL_RE.test(v.correo))out.push(["correo","Escribe un correo electrónico válido"]);
+ const w=words(v.idea);if(v.idea&&(w<MIN_W||w>MAX_W))out.push(["idea",`Tu idea debe tener entre ${MIN_W} y ${MAX_W} palabras (ahora tiene ${w})`]);
+ return out}
+
+// ---- Ayuda por pregunta: qué significa (q), cómo responder (r) y ejemplo (e) ----
+const AYUDA={
+ nombre:{q:"Tu nombre y apellidos, tal como te conocen en tu entidad. Sirve para contactarte si la idea avanza.",r:"Escribe nombre y apellidos completos. Durante la calificación tu nombre se oculta: se evalúa la idea, no a la persona.",e:"María Fernanda Pérez Gómez"},
+ correo:{q:"El correo en el que podemos escribirte sobre tu idea: si pasa a la siguiente etapa, para invitarte al taller o para aclarar algo.",r:"Usa tu correo corporativo, el que revisas a diario.",e:"maria.perez@tuentidad.com.co"},
+ entidad:{q:"La entidad del Grupo Aval en la que trabajas.",r:"Elige la entidad que te contrata. Si la idea involucra a varias entidades, puedes indicarlo en «¿Qué tan compleja la ves?».",e:"Banco de Occidente"},
+ n_part:{q:"Cuántas personas trabajaron en la idea, contándote a ti. Permite reconocer a todo el equipo y organizar los talleres.",r:"Elige el número y escribe el nombre de cada persona en los campos que aparecen. Incluye solo a quienes aportaron a la idea.",e:"Si la trabajaste con un compañero de tu área: «2»."},
+ participantes:{q:"El nombre de cada persona que participó en la idea, incluido tú.",r:"Escribe nombre y apellidos completos. Esta información se oculta durante la calificación.",e:"Participante 1: María Pérez. Participante 2: Jorge Ramírez."},
+ sponsor:{q:"El líder que respalda la idea y podría abrirle puertas: alguien con autoridad sobre el proceso, el área o el presupuesto. Es opcional.",r:"Escribe su nombre y su cargo solo si ya conoce la idea y la apoya. Si no hay sponsor, déjalo vacío: no resta puntos.",e:"Laura Gómez, gerente de servicio al cliente."},
+ idea:{q:"Tu idea contada en tus palabras. Es la base para clasificarla y para encontrar ideas parecidas, así que importa más que se entienda que lo bien escrita que esté.",r:"Escribe entre 40 y 200 palabras respondiendo las tres preguntas:<br><b>1. ¿Cuál es el problema?</b> Qué le pasa hoy al cliente o al proceso.<br><b>2. ¿A quién afecta?</b> Qué clientes o áreas lo viven.<br><b>3. ¿Qué propones?</b> Qué cambiarías y cómo funcionaría.<br>Evita siglas internas y nombres de proyectos que solo conoce tu equipo.",e:"Cuando una transferencia queda retenida, el cliente no sabe por qué ni cuándo llegará el dinero y llama varias veces. Afecta a personas que envían dinero desde la app. Propongo avisarle por la app y por SMS el motivo y el tiempo estimado de solución."},
+ objetivo:{q:"El resultado de negocio que más mejoraría tu idea.",r:"Elige el objetivo principal:<br><b>Quejas:</b> que el cliente no tenga motivo para quejarse.<br><b>Churn:</b> que el cliente no se vaya a otro banco ni cancele sus productos.<br><b>Experiencia:</b> que las interacciones sean más fáciles y rápidas.<br><b>Gastos operativos:</b> resolver más con menos contactos, procesos manuales o insumos.<br><b>Otro:</b> un objetivo distinto a los anteriores.<br>Si no lo tienes claro, elige «No sé».",e:"Un aviso que evita que el cliente llame y se queje por una transferencia retenida: «Quejas»."},
+ clientes:{q:"El tipo de cliente al que afecta el problema que describes.",r:"«Personas» son clientes individuales; «Pymes», pequeñas y medianas empresas; «Empresas», medianas, grandes y corporativas. Marca «Todos» solo si aplica igual a todos.",e:"Una cuenta para estudiantes afecta a «Personas»."},
+ canal:{q:"El canal donde el cliente vive el problema.",r:"Elige el canal principal. «App o web» incluye la banca en línea; «Otro» cubre, por ejemplo, cajeros, corresponsales o WhatsApp.",e:"Si el problema aparece al hacer una transferencia en la app: «App o web»."},
+ frecuencia:{q:"Cada cuánto ocurre el problema, en general y no a un solo cliente. Ayuda a saber qué tanta información hay detrás de la idea.",r:"Responde según lo que observas en tu trabajo o en los reportes. Si no lo sabes, elige «No sé».",e:"Si el contact center recibe estas llamadas todos los días: «Diario»."},
+ evidencia:{q:"De dónde sale tu certeza de que el problema existe.",r:"<b>Datos o quejas:</b> lo ves en reportes, tableros o registros de quejas.<br><b>Encuestas:</b> aparece en encuestas a clientes.<br><b>Vivencia propia:</b> lo has vivido o visto en tu trabajo diario.<br>Si hay varias fuentes, elige la más sólida.",e:"Si el tablero de quejas muestra muchos reclamos por el mismo motivo: «Datos o quejas»."},
+ complejidad:{q:"Qué haría falta, principalmente, para poner en marcha la idea. Es una medida de su complejidad.",r:"<b>Proceso:</b> cambiar cómo se hace algo, sin tecnología nueva.<br><b>Tecnología:</b> ajustar un sistema o herramienta que ya existe.<br><b>Desarrollo nuevo:</b> construir un sistema o funcionalidad que no existe.<br><b>Varias entidades:</b> requiere que trabajen juntas varias entidades del Grupo.<br>Elige la que más pese; si no lo sabes, «No sé».",e:"Enviar un aviso desde la plataforma de notificaciones que ya tiene la app: «Tecnología»."},
+ parecido:{q:"Si ya existe algo similar a tu idea, dentro o fuera del Grupo. Ayuda a agrupar ideas parecidas y a aprender de lo que ya se hizo.",r:"Marca «Sí» si conoces algo parecido; te pediremos cuál. No tienes que investigarlo: responde según lo que sepas.",e:"Si otro banco ya avisa por la app cuando una transferencia se retiene: «Sí»."},
+ parecido_cual:{q:"Qué es lo que ya existe y dónde lo viste.",r:"Escribe el nombre o una descripción corta y la entidad o empresa.",e:"Las alertas de compras con tarjeta que ya envía la app de mi banco."},
+ taller:{q:"Cómo quieres participar en el siguiente paso: un taller donde las ideas se desarrollan en detalle.",r:"<b>Sí, solo:</b> irías tú a desarrollarla.<br><b>Sí, con equipo:</b> irías con las personas que participaron en la idea.<br><b>Que la desarrollen otros:</b> prefieres entregar la idea para que otro equipo la trabaje.",e:"Si la idea la trabajaste con un compañero y ambos quieren desarrollarla: «Sí, con equipo»."}
+};
+const AY=document.getElementById("ayuda");
+document.addEventListener("click",e=>{const b=e.target.closest(".info");if(!b)return;e.preventDefault();
+ const a=AYUDA[b.dataset.help];if(!a)return;
+ document.getElementById("ayT").textContent=b.dataset.label;
+ document.getElementById("ayQ").innerHTML=a.q;document.getElementById("ayR").innerHTML=a.r;document.getElementById("ayE").innerHTML=a.e;
+ AY.showModal()});
+AY.addEventListener("click",e=>{if(e.target===AY)AY.close()});
+document.getElementById("ayC").addEventListener("click",()=>AY.close());
+
+let last=null;
+f.addEventListener("input",refresh);f.addEventListener("change",refresh);
+f.addEventListener("submit",e=>{e.preventDefault();if(EX)return;const v=refresh();const er=errors(v);const box=document.getElementById("errs");
+ document.querySelectorAll(".miss").forEach(x=>x.classList.remove("miss"));
+ if(er.length){box.hidden=false;box.innerHTML=`<b>Faltan ${er.length} respuestas</b><ul>${er.slice(0,8).map(([id,l])=>`<li><a href="#${id}">${esc(l)}</a></li>`).join("")}</ul>${er.length>8?"<small>y otras más.</small>":""}`;
+  er.forEach(([id])=>{const el=document.querySelector(`[data-q="${id}"]`);el&&el.classList.add("miss")});
+  document.querySelector(`[data-q="${er[0][0]}"]`).scrollIntoView({block:"center"});return}
+ box.hidden=true;
+ const det={};for(const q of ALLQ)if(visible(q,v))det[q.id]=v[q.id];
+ last={formulario:"pre",perfil:profile(v),respuestas:det};
+ document.getElementById("kv").innerHTML=[["Objetivo",v.objetivo],["Palabras de la idea",last.perfil.palabras_idea],["Respuestas «No sé»",last.perfil.respuestas_no_se],["Taller",v.taller]].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+ document.getElementById("json").textContent=JSON.stringify(last,null,2);document.getElementById("cpMsg").textContent="";
+ document.getElementById("sendMsg").textContent="";const sb=document.getElementById("send");sb.disabled=false;sb.textContent="Enviar idea";
+ document.getElementById("dlg").hidden=false;sb.focus()});
+document.getElementById("send").addEventListener("click",async()=>{if(!last)return;const b=document.getElementById("send"),m=document.getElementById("sendMsg");
+ b.disabled=true;b.textContent="Enviando…";m.textContent="";
+ try{const r=await fetch("/api/ideas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(last)});const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||("Error "+r.status));
+  b.textContent="Enviada";m.textContent=j.stored?"Tu idea quedó registrada. Código: "+j.id:"El servidor recibió la idea, pero el almacenamiento no está configurado: copia el JSON para no perderla.";
+  if(j.stored){try{localStorage.removeItem(KEY)}catch(e){}}}
+ catch(e){b.disabled=false;b.textContent="Reintentar envío";m.textContent="No se pudo enviar: "+e.message}});
+
+async function copy(t){const m=document.getElementById("cpMsg");try{await navigator.clipboard.writeText(t);m.textContent="Copiado."}catch(e){m.textContent="No se pudo copiar: selecciona el texto y cópialo."}}
+document.getElementById("cpJ").addEventListener("click",()=>last&&copy(JSON.stringify(last,null,2)));
+document.getElementById("cpT").addEventListener("click",()=>{if(!last)return;const row={};for(const k in last.perfil)row["perfil_"+k]=last.perfil[k];for(const q of ALLQ){const x=last.respuestas[q.id];row[q.id]=Array.isArray(x)?x.map(p=>p&&typeof p==="object"?p.nombre:p).join("; "):(x??"")}
+ const ks=Object.keys(row),cl=s=>String(s??"").replace(/[\t\n\r]+/g," ");copy(ks.join("\t")+"\n"+ks.map(k=>cl(row[k])).join("\t"))});
+const closeD=()=>{document.getElementById("dlg").hidden=true};
+document.getElementById("close").addEventListener("click",closeD);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+document.getElementById("errs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.querySelector(`[data-q="${a.getAttribute("href").slice(1)}"]`).scrollIntoView({block:"center"})});
+const note=document.getElementById("demoNote");
+const blank=()=>{apply({});note.textContent="Formulario en blanco."};
+document.getElementById("blank").addEventListener("click",blank);
+document.getElementById("clr").addEventListener("click",blank);
+
+if(EX){apply(SAMPLE);f.classList.add("ro");
+ f.querySelectorAll("input,select,textarea").forEach(el=>{if(el.matches("textarea,input[type=text],input[type=email]"))el.readOnly=true;else if(el.tagName==="SELECT")el.disabled=true;else el.setAttribute("aria-disabled","true")});
+ f.addEventListener("click",e=>{if(e.target.matches("input[type=radio]"))e.preventDefault()},true);
+ f.addEventListener("keydown",e=>{if(e.target.type==="radio"&&e.key.startsWith("Arrow"))e.preventDefault()},true);
+ ["sec-send","sample","blank"].forEach(id=>document.getElementById(id).hidden=true);
+ note.textContent="Ejemplo ilustrativo de solo lectura. Para escribir tu idea, vuelve a la pestaña de tu formulario.";document.title="Ejemplo · "+document.title}
+else{let v=null;try{v=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+ if(v&&typeof v==="object"&&Object.values(v).some(x=>Array.isArray(x)?x.length:x)){apply(v);note.textContent="Se recuperó tu borrador guardado en este navegador."}else blank()}
+}
+</script>
+</body>
+</html>

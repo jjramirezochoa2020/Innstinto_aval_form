@@ -21,8 +21,8 @@ main{display:grid;place-items:start center;padding:clamp(24px,6vw,64px) 16px}
 h1{font-size:clamp(26px,4vw,32px);line-height:1.15;margin:0}
 p{margin:0}.help{font-size:14px;color:var(--mute)}
 label{font-weight:600}
-input{width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px;margin-top:8px}
-input:focus{border-color:var(--navy)}
+input,select{width:100%;background:var(--white);font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:46px;margin-top:8px}
+input:focus,select:focus{border-color:var(--navy)}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn{min-height:48px;padding:10px 22px;border-radius:6px;border:0;background:var(--orange);color:var(--white);font:700 16px Montserrat,sans-serif;cursor:pointer}
@@ -42,7 +42,13 @@ input:focus{border-color:var(--navy)}
 <form class="card" id="f">
   <span class="kick">Administración</span>
   <h1>Descargar ideas recibidas</h1>
-  <p class="help">Genera un Excel con todas las ideas enviadas hasta ahora: una fila por idea, con el perfil y cada respuesta.</p>
+  <p class="help">Elige el formulario y genera un Excel con todas las ideas enviadas hasta ahora: una fila por idea, con el perfil y cada respuesta.</p>
+  <label>Formulario
+    <select id="form">
+      <option value="ideas">Formulario completo de ideas</option>
+      <option value="pre">Pre formulario</option>
+    </select>
+  </label>
   <label>Clave de administración
     <input type="password" id="token" autocomplete="current-password" required>
   </label>
@@ -53,7 +59,7 @@ input:focus{border-color:var(--navy)}
 </main>
 <script>
 {
-const KEY="ideas-admin-token",f=document.getElementById("f"),t=document.getElementById("token"),rem=document.getElementById("remember"),btn=document.getElementById("go"),msg=document.getElementById("msg");
+const KEY="ideas-admin-token",f=document.getElementById("f"),t=document.getElementById("token"),rem=document.getElementById("remember"),btn=document.getElementById("go"),msg=document.getElementById("msg"),form=document.getElementById("form");
 const saved=localStorage.getItem(KEY);if(saved){t.value=saved;rem.checked=true}
 const say=(text,err)=>{msg.textContent=text;msg.className=err?"err":""};
 f.addEventListener("submit",async e=>{
@@ -61,7 +67,7 @@ f.addEventListener("submit",async e=>{
   if(rem.checked)localStorage.setItem(KEY,token);else localStorage.removeItem(KEY);
   btn.disabled=true;btn.textContent="Generando…";say("");
   try{
-    const r=await fetch("/api/ideas?formato=xlsx",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+    const r=await fetch("/api/ideas?formato=xlsx"+(form.value==="pre"?"&formulario=pre":""),{headers:{Authorization:"Bearer "+token},cache:"no-store"});
     if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?"La clave no es correcta.":(j.error||"Error "+r.status))}
     const blob=await r.blob();const name=(r.headers.get("Content-Disposition")||"").match(/filename="([^"]+)"/)?.[1]||"ideas.xlsx";
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();

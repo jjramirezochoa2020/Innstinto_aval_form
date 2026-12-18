@@ -6,6 +6,7 @@ Formulario web para registrar ideas de innovación en servicio al cliente. La in
 
 ```
 public/index.html   Interfaz del formulario (sitio estático)
+public/preformulario.html  Pre formulario: versión corta con 10 preguntas (/preformulario)
 public/admin.html   Página para descargar las ideas en Excel (requiere ADMIN_TOKEN)
 api/ideas.js        Función serverless: POST guarda una idea; GET las lista en JSON o Excel (protegido)
 vercel.json         Configuración de Vercel
@@ -35,6 +36,12 @@ package.json        Dependencias @vercel/blob y exceljs
    ```
 
 También puedes subir la carpeta a un repositorio de GitHub e importarlo en vercel.com/new: cada push se despliega solo.
+
+## Pre formulario
+
+`https://TU-PROYECTO.vercel.app/preformulario` es una versión corta con la misma estructura y marca: tus datos y tu equipo (contacto, participantes y sponsor opcional), la idea en 40 a 200 palabras guiada por tres preguntas (problema, a quién afecta, qué propones) y ocho preguntas de una opción (objetivo, clientes, canal, frecuencia, cómo sabe que es un problema, complejidad, si existe algo parecido y si quiere llevarla al taller). Tiene la misma ayuda (ⓘ) por pregunta, borrador en el navegador y ejemplo de solo lectura en `/preformulario?ejemplo=1`.
+
+Sus envíos se guardan aparte, en `pre/` del Blob store, con `"formulario": "pre"`. Para descargarlos, en `/admin` elige **Pre formulario**, o usa `GET /api/ideas?formulario=pre&formato=xlsx`. El perfil del pre formulario trae `objetivo`, `n_participantes`, `tiene_sponsor`, `palabras_idea` y `respuestas_no_se` (cuántas de las ocho preguntas respondió con «No sé»).
 
 ## Descargar las ideas en Excel
 

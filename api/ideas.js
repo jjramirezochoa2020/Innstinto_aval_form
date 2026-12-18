@@ -5,11 +5,13 @@
 // DELETE /api/ideas?lote=<nombre> → borra todas las ideas de ese lote (requiere ADMIN_TOKEN).
 // Lotes: solo un POST con ADMIN_TOKEN puede marcar una idea con "lote" (p. ej. datos de prueba);
 // se guarda en ideas/<lote>/ para poder listarlo o borrarlo de una vez.
+// Pre formulario (/preformulario): envía {"formulario":"pre", ...} y se guarda aparte, en pre/.
+//      GET y DELETE lo consultan con ?formulario=pre (p. ej. /api/ideas?formulario=pre&formato=xlsx).
 import { put, list, get, del } from "@vercel/blob";
 import ExcelJS from "exceljs";
 import { randomUUID } from "node:crypto";
 
-const PREFIX = "ideas/";
+const PREFIXES = { ideas: "ideas/", pre: "pre/" };
 const MAX_BYTES = 100_000;
 const LOTE_RE = /^[a-z0-9-]{1,30}$/;
 
@@ -21,25 +23,30 @@ export default async function handler(req, res) {
   const isAdmin = Boolean(admin) && req.headers.authorization === `Bearer ${admin}`;
   const loteParam = typeof req.query?.lote === "string" ? req.query.lote : "";
   if (loteParam && !LOTE_RE.test(loteParam)) return res.status(400).json({ error: "Lote no válido" });
+  const formParam = typeof req.query?.formulario === "string" ? req.query.formulario : "ideas";
+  if (!PREFIXES[formParam]) return res.status(400).json({ error: "Formulario no válido" });
 
   if (req.method === "POST") {
     const body = typeof req.body === "string" ? safeParse(req.body) : req.body;
-    if (!body || typeof body !== "object" || !Array.isArray(body.objetivos) || !body.objetivos.length || typeof body.respuestas !== "object") {
-      return res.status(400).json({ error: "Formato de idea no válido" });
-    }
+    const pre = body?.formulario === "pre";
+    const valid = body && typeof body === "object" && body.respuestas && typeof body.respuestas === "object" && !Array.isArray(body.respuestas)
+      && (pre || (Array.isArray(body.objetivos) && body.objetivos.length));
+    if (!valid) return res.status(400).json({ error: "Formato de idea no válido" });
     if (JSON.stringify(body).length > MAX_BYTES) return res.status(413).json({ error: "La idea es demasiado grande" });
 
     const recibida = new Date().toISOString();
     const id = `${recibida.slice(0, 10)}-${randomUUID().slice(0, 8)}`;
     const lote = isAdmin && typeof body.lote === "string" && LOTE_RE.test(body.lote) ? body.lote : null;
-    const record = { id, recibida, ...(lote && { lote }), perfil: body.perfil ?? null, objetivos: body.objetivos, respuestas: body.respuestas };
+    const record = pre
+      ? { id, recibida, formulario: "pre", ...(lote && { lote }), perfil: body.perfil ?? null, respuestas: body.respuestas }
+      : { id, recibida, ...(lote && { lote }), perfil: body.perfil ?? null, objetivos: body.objetivos, respuestas: body.respuestas };
 
     if (!hasStore) {
       console.warn("Blob store no conectado; idea no almacenada:", JSON.stringify(record));
       return res.status(200).json({ ok: true, stored: false, id });
     }
     try {
-      await put(`${PREFIX}${lote ? lote + "/" : ""}${id}.json`, JSON.stringify(record, null, 2), {
+      await put(`${PREFIXES[pre ? "pre" : "ideas"]}${lote ? lote + "/" : ""}${id}.json`, JSON.stringify(record, null, 2), {
         access: "private", contentType: "application/json", addRandomSuffix: true,
       });
     } catch (err) {
@@ -53,15 +60,16 @@ export default async function handler(req, res) {
     if (!isAdmin) return res.status(401).json({ error: "No autorizado" });
     if (!hasStore) return res.status(503).json({ error: "Almacenamiento no configurado" });
     if (!loteParam) return res.status(400).json({ error: "Indica el lote a borrar: ?lote=<nombre>" });
-    const blobs = await listAll(`${PREFIX}${loteParam}/`);
+    const blobs = await listAll(`${PREFIXES[formParam]}${loteParam}/`);
     for (let i = 0; i < blobs.length; i += 100) await del(blobs.slice(i, i + 100).map(b => b.url));
-    return res.status(200).json({ ok: true, lote: loteParam, borradas: blobs.length });
+    return res.status(200).json({ ok: true, formulario: formParam, lote: loteParam, borradas: blobs.length });
   }
 
   if (req.method === "GET") {
     if (!isAdmin) return res.status(401).json({ error: "No autorizado" });
     if (!hasStore) return res.status(503).json({ error: "Almacenamiento no configurado" });
-    const blobs = await listAll(loteParam ? `${PREFIX}${loteParam}/` : PREFIX);
+    const prefix = PREFIXES[formParam];
+    const blobs = await listAll(loteParam ? `${prefix}${loteParam}/` : prefix);
     const ideas = await mapLimit(blobs, 5, b => retry(async () => {
       const r = await get(b.pathname, { access: "private" });
       return r && r.statusCode === 200 ? new Response(r.stream).json() : null;
@@ -69,10 +77,11 @@ export default async function handler(req, res) {
     const ok = ideas.filter(Boolean);
     ok.sort((a, b) => String(a.recibida).localeCompare(String(b.recibida)));
     if (req.query?.formato === "xlsx") {
-      const buf = await toXlsx(ok);
+      const pre = formParam === "pre";
+      const buf = await toXlsx(ok, pre ? { sheet: "Preformulario", objetivos: false } : {});
       const fecha = new Date().toISOString().slice(0, 10);
       res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-      res.setHeader("Content-Disposition", `attachment; filename="ideas-${fecha}.xlsx"`);
+      res.setHeader("Content-Disposition", `attachment; filename="${pre ? "preformulario" : "ideas"}-${fecha}.xlsx"`);
       res.setHeader("Cache-Control", "no-store");
       return res.status(200).send(Buffer.from(buf));
     }
@@ -115,28 +124,28 @@ async function mapLimit(items, n, fn) {
 }
 
 // Una fila por idea: id, fecha, objetivos, el perfil (columnas perfil_*) y cada respuesta
-// (mismas columnas que "Copiar fila para Excel").
-export async function toXlsx(ideas) {
+// (mismas columnas que "Copiar fila para Excel"). El pre formulario no lleva columna de objetivos.
+export async function toXlsx(ideas, { sheet = "Ideas", objetivos = true } = {}) {
   const keys = (pick) => { const seen = new Set(); ideas.forEach(i => Object.keys(pick(i) || {}).forEach(k => seen.add(k))); return [...seen]; };
   const perfilKeys = keys(i => i.perfil);
   const respKeys = keys(i => i.respuestas);
   const cell = (v) => Array.isArray(v)
-    ? v.map(x => x && typeof x === "object" ? `${x.nombre ?? ""} (${x.cargo ?? ""})` : x).join("; ")
+    ? v.map(x => x && typeof x === "object" ? (x.cargo ? `${x.nombre ?? ""} (${x.cargo})` : `${x.nombre ?? ""}`) : x).join("; ")
     : (v ?? "");
 
   const wb = new ExcelJS.Workbook();
   wb.creator = "INNSTINTO DIGITAL";
-  const ws = wb.addWorksheet("Ideas", { views: [{ state: "frozen", ySplit: 1, xSplit: 1 }] });
+  const ws = wb.addWorksheet(sheet, { views: [{ state: "frozen", ySplit: 1, xSplit: 1 }] });
   ws.columns = [
     { header: "id", key: "id", width: 22 },
     { header: "recibida", key: "recibida", width: 20 },
     { header: "lote", key: "lote", width: 10 },
-    { header: "objetivos", key: "objetivos", width: 22 },
+    ...(objetivos ? [{ header: "objetivos", key: "objetivos", width: 22 }] : []),
     ...perfilKeys.map(k => ({ header: "perfil_" + k, key: "p_" + k, width: 16 })),
-    ...respKeys.map(k => ({ header: k, key: "r_" + k, width: ["problema", "propuesta"].includes(k) ? 60 : 24 })),
+    ...respKeys.map(k => ({ header: k, key: "r_" + k, width: ["problema", "propuesta", "idea"].includes(k) ? 60 : 24 })),
   ];
   for (const i of ideas) {
-    const row = { id: i.id, recibida: i.recibida ? new Date(i.recibida) : "", lote: i.lote ?? "", objetivos: cell(i.objetivos) };
+    const row = { id: i.id, recibida: i.recibida ? new Date(i.recibida) : "", lote: i.lote ?? "", ...(objetivos && { objetivos: cell(i.objetivos) }) };
     perfilKeys.forEach(k => { row["p_" + k] = cell(i.perfil?.[k]); });
     respKeys.forEach(k => { row["r_" + k] = cell(i.respuestas?.[k]); });
     ws.addRow(row);
