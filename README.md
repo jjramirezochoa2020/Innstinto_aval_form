@@ -39,9 +39,9 @@ También puedes subir la carpeta a un repositorio de GitHub e importarlo en verc
 
 ## Pre formulario
 
-`https://TU-PROYECTO.vercel.app/preformulario` es una versión corta con la misma estructura y marca: tus datos y tu equipo (contacto, participantes y sponsor opcional), la idea en 40 a 200 palabras guiada por tres preguntas (problema, a quién afecta, qué propones) y ocho preguntas de una opción (objetivo, clientes, canal, frecuencia, cómo sabe que es un problema, complejidad, si existe algo parecido y si quiere llevarla al taller). Tiene la misma ayuda (ⓘ) por pregunta, borrador en el navegador y ejemplo de solo lectura en `/preformulario?ejemplo=1`.
+`https://TU-PROYECTO.vercel.app/preformulario` es una versión corta con la misma estructura y marca: tus datos y tu equipo (contacto, participantes y sponsor opcional), la idea en 40 a 200 palabras guiada por tres preguntas (problema, a quién afecta, qué propones) y nueve preguntas de una opción (objetivo, clientes, canal, frecuencia, cómo sabe que es un problema, complejidad, si conoce un factor legal o de manejo de información que la condicione, si existe algo parecido y si quiere llevarla al taller). Tiene la misma ayuda (ⓘ) por pregunta, borrador en el navegador y ejemplo de solo lectura en `/preformulario?ejemplo=1`.
 
-Sus envíos se guardan aparte, en `pre/` del Blob store, con `"formulario": "pre"`. Para descargarlos, en `/admin` elige **Pre formulario**, o usa `GET /api/ideas?formulario=pre&formato=xlsx`. El perfil del pre formulario trae `objetivo`, `n_participantes`, `tiene_sponsor`, `palabras_idea` y `respuestas_no_se` (cuántas de las ocho preguntas respondió con «No sé»).
+Sus envíos se guardan aparte, en `pre/` del Blob store, con `"formulario": "pre"`. Para descargarlos, en `/admin` elige **Pre formulario**, o usa `GET /api/ideas?formulario=pre&formato=xlsx`. El perfil del pre formulario trae `objetivo`, `n_participantes`, `tiene_sponsor`, `palabras_idea` y `respuestas_no_se` (cuántas de las preguntas de «Sobre tu idea» respondió con «No sé»).
 
 ## Descargar las ideas en Excel
 
